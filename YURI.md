@@ -12,7 +12,7 @@ Statický, mobile-first web pro **Janu Ruzičkovou** (make-up & licensing). Žá
 2. **Nic neměnit bez pročtení README.md** — README je detailní blueprint (EmailJS ID, konvence obrázků, GDPR poznámky). Drž se v něm popsaných konvencí.
 3. ** Žádné privátní identifier** (EmailJS private key, hesla, tokeny) nikdy do repozitáře ani do chatu. Ve formuláři patří jen public identifikatory (`data-emailjs-service`, `data-emailjs-template`, `data-emailjs-public-key`).
 4. **Texty webu jsou česky**, diakritiku nepřepisovat do ASCII (README je bez diakritiky z historických důvodů, to nevypadej na něm fixovat bez otázky).
-5. Commit zprávy: agent ať píše stručně a věcně, česky nebo anglicky podle kontextu.
+5. Commit zprávy od AI agenta mají povinný tvar: **`yuri-(co jsem upravila)`**, např. `yuri-oprava odkazu na obrázek`. Stručně, věcně, česky.
 
 ## Struktura
 
