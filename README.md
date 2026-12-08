@@ -12,7 +12,7 @@ Pro mistni zkouseni spustte z korenove slozky `python3 -m http.server 8765 --bin
 
 - `index.html`: domovska stranka, predstaveni, sluzby, vyber portfolia.
 - `sluzby.html`: ukazkovy cenik a nejcastejsi otazky.
-- `galerie.html`: sest skutecnych ukazek svatebniho, vecerniho a plesoveho liceni, filtry, lightbox, sipky, Escape a swipe.
+- `galerie.html`: deset skutecnych ukazek liceni, filtry podle prilezitosti, lightbox, sipky, Escape a swipe.
 - `kontakt.html`: validace a odeslani poptavky pres EmailJS, e-mailova alternativa, informace o soukromi.
 - `email-template.html`: ceska ruzova HTML sablona pro EmailJS, take samostatny nahled v prohlizeci.
 - `styles.css`: sdilene styly a responzivni layout.
@@ -21,7 +21,7 @@ Pro mistni zkouseni spustte z korenove slozky `python3 -m http.server 8765 --bin
 
 ## Doplneni fotografii
 
-Fotografie jsou ve slozce `Images/` (velke I zachovejte i na hostingu). `Jana.png` je pouzita v banneru a predstaveni, `svatba1.jpeg` az `svatba4.jpeg` tvori svatebni kategorii, `Večerní.jpeg` vecerni a `Ples.jpeg` plesovou. Cislice rozlisuji vice ukazek stejne kategorie a v galerii zachovavaji poradi.
+Fotografie jsou ve slozce `Images/` (velke I zachovejte i na hostingu). `Jana.png` je portret v banneru; `svatba1.jpeg` az `svatba4.jpeg` jsou svatebni ukazky, `Večerní.jpeg` a `večerní.jpeg` vecerni, `Ples.jpeg` plesova, `denni .jpeg` denni a `fotoproměna.jpeg` s `fotopoměna 2.jpeg` jsou dalsi promeny. Homepage zobrazuje vyber sesti ruznych looku; galerie obsahuje vsech deset fotografii liceni a filtry podle kategorie.
 
 Pri pridani dalsi fotografie doplnte prislusne `.gallery-item` v `galerie.html`, nastavte `data-category`, `src`, `alt`, skutecne rozmery a popisky. Samotne pridani souboru do slozky novou polozku nevytvori. Portfolio ma ctvercove nahledy s `object-fit: contain`, aby kolaze pred a po zustaly cele; portret v predstaveni ma pomer 4:5. Pouzijte optimalizovane WebP nebo AVIF s JPEG zalohou podle potreby.
 
