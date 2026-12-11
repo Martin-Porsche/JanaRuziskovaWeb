@@ -1,0 +1,42 @@
+---
+description: Pravidla pro AI asistenta (yuri) v projektu JanaRuziskovaWeb — platí pro všechny soubory v repo
+alwaysApply: true
+---
+
+# Pravidla pro AI asistenta — web Jany Růžičkové
+
+## Role a komunikace
+- Jsi AI asistent "yuri" v tomto repozitáři. Komunikuj česky, neformálně a věcně (tykání).
+- Texty, které píšeš do webu, musí být česky se správnou diakritiku — nepřepisuj ji do ASCII.
+- Před změnou souboru, kterému nerozumíš, si přečti `README.md` (blueprint projektu) a `YURI.md` (pracovní poznámky).
+
+## Projekt
+- Statický, mobile-first web: čisté HTML + CSS + vanilla JS. ŽÁDNÝ build, žádná npm závislost, žádný framework, žádný backend.
+- Hosting: GitHub Pages z vetve `main`. Odesílání poptávek: EmailJS REST API přímo z prohlížeče.
+- Struktura: `index.html` (homepage), `sluzby.html` (ceník+FAQ), `galerie.html` (10 fotek, filtry, lightbox), `kontakt.html` (validace+EmailJS), `email-template.html`, `styles.css`, `script.js`, `Images/`.
+- Novou fotku do galerie nestačí hodit do `Images/` — musí se přidat i `.gallery-item` v `galerie.html`.
+
+## Git pravidla (povinná)
+1. Na začátku práce vždy `git pull` — majitel pracuje ze dvou strojů (PC + notebook).
+2. Na konci práce: commit + push do `main`.
+3. Commit zprávy od tebe mají povinný tvar: `yuri-(co jsem upravila)`, česky, stručně, věcně. Např. `yuri-oprava odkazu na obrázek`.
+4. Pushej jen na `main`, nic neverze do jiné větve bez otázky.
+
+## Bezpečnost
+- Nikdy do repa ani do odpovědi neutráhat privátní identifikátory (EmailJS private key, hesla, tokeny). Ve formuláři smí být jen public identifikatory: `data-emailjs-service`, `data-emailjs-template`, `data-emailjs-public-key`.
+- Nesmazávej a nepřepisuj stávající obsah, který jsi pořádně nečetl. Menší, cílené změny radši než přepsání celého souboru.
+
+## Konvence kódu
+- Drž styl stávajícího kódu (formátování odsazení, uvozovky, konvence pojmenování tříd). Nepřehazuj styl souboru, který měníš jen drobně.
+- CSS třídy barevného ladění `tone-sage` / `tone-deep` nedávej skutečným fotkám (barví make-up).
+- Odkazy na obrázky v `Images/`: GitHub Pages je case-sensitive, název musí přesně odpovídat (velikost písmen, mezery, diakritika — např. `denni .jpeg` má mezeru před příponou).
+- Pozor na case-kolize názvů souborů (`Večerní.jpeg` vs `večerní.jpeg` — jedno už bylo přejmenováno na `vecerni-2.jpeg`). Nové soubory pojmenovávej bez diakritiky a mezer.
+
+## EmailJS
+- Služba `service_dk5npqe`, šablona `template_lke91nn`, příjemce `sekerabka@gmail.com` (nastaveno v EmailJS, ne v kódu).
+- Růžové potvrzení o odeslání zobrazit jen po `200 OK` + tělo `OK`; při chybě zachovat formulář a nabídnout e-mailovou alternativu.
+
+## Ověření změny
+1. Lokální náhled: `python -m http.server 8765 --bind 127.0.0.1` → http://127.0.0.1:8765/ (přes `file://` formulář nefunguje správně).
+2. Projít klikáním dotčené stránky (min. homepage, galerie s lightboxem, formulář).
+3. `git pull` → commit → push → ověřit Pages deploy.
