@@ -1,5 +1,18 @@
 "use strict";
 
+document.documentElement.classList.add("js");
+
+const comparison = document.querySelector(".compare-view");
+if (comparison) {
+  const slider = comparison.querySelector("input");
+  function updateComparison() {
+    comparison.style.setProperty("--split", slider.value + "%");
+    slider.setAttribute("aria-valuetext", slider.value + " % před líčením, " + (100 - slider.value) + " % po líčení");
+  }
+  slider.addEventListener("input", updateComparison);
+  updateComparison();
+}
+
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".main-nav");
 
@@ -58,7 +71,6 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
       }
     });
   }, { threshold: 0.08 });
-  document.documentElement.classList.add("motion-ready");
   document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
 }
 
@@ -80,7 +92,9 @@ if (galleryItems.length && lightbox) {
     const thumbnail = item.querySelector("img");
     image.src = item.dataset.full || thumbnail.src;
     image.alt = thumbnail.alt;
-    image.style.filter = getComputedStyle(thumbnail).filter;
+    for (const control of lightbox.querySelectorAll(".lightbox-prev, .lightbox-next")) {
+      control.hidden = visibleItems.length === 1;
+    }
     caption.textContent = item.dataset.caption;
     counter.textContent = `${activeIndex + 1} / ${visibleItems.length}`;
   }
@@ -92,6 +106,9 @@ if (galleryItems.length && lightbox) {
     document.body.classList.add("locked");
     lightbox.querySelector(".lightbox-close").focus();
   }));
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
   lightbox.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
   lightbox.querySelector(".lightbox-prev").addEventListener("click", () => showImage(activeIndex - 1));
   lightbox.querySelector(".lightbox-next").addEventListener("click", () => showImage(activeIndex + 1));
@@ -286,7 +303,7 @@ if (form) {
               : "E-mailová služba nepotvrdila přijetí poptávky.";
           throw new Error(`EmailJS (HTTP ${response.status}): ${reason}`);
         }
-        showStatus("success", "Vaše poptávka byla úspěšně odeslána. Děkujeme! Ozveme se vám kvůli domluvě. Termín je rezervovaný až po osobním potvrzení.");
+        showStatus("success", "Děkuji za zprávu! Poptávka je odeslaná. Ozvu se vám, abychom si potvrdily termín.");
         form.reset();
         preparedMessage = "";
       } catch (error) {

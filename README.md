@@ -4,13 +4,13 @@ Staticky, mobile-first web v HTML, CSS a vanilla JavaScriptu. Bez buildu, instal
 
 ## Otevreni
 
-Otevrete `index.html` v prohlizeci. Stranky funguji i pres `file://`, ale prime odesilani formulare vyzaduje HTTP/HTTPS a internet. Pri otevreni z disku formular nabidne stazeni poptavky nebo otevreni e-mailove aplikace. Google Fonts potrebuji internet; bez nej se pouziji zalozni fonty.
+Otevrete `index.html` v prohlizeci. Stranky funguji i pres `file://`, ale prime odesilani formulare vyzaduje HTTP/HTTPS a internet. Pri otevreni z disku formular nabidne stazeni poptavky nebo otevreni e-mailove aplikace. Pisma Cormorant Garamond a Manrope jsou ulozena lokalne ve slozce `fonts/` vcetne licenci.
 
 Pro mistni zkouseni spustte z korenove slozky `python3 -m http.server 8765 --bind 127.0.0.1` a otevrete `http://127.0.0.1:8765/`. Na hostingu neni Python potreba.
 
 ## Soubory
 
-- `index.html`: domovska stranka, predstaveni, sluzby, vyber portfolia.
+- `index.html`: domovska stranka, predstaveni, odkazy na sluzby, posuvne porovnani pred a po a vyber portfolia s lightboxem.
 - `sluzby.html`: ukazkovy cenik a nejcastejsi otazky.
 - `galerie.html`: deset skutecnych ukazek liceni, filtry podle prilezitosti, lightbox, sipky, Escape a swipe.
 - `kontakt.html`: validace a odeslani poptavky pres EmailJS, e-mailova alternativa, informace o soukromi.
@@ -21,15 +21,15 @@ Pro mistni zkouseni spustte z korenove slozky `python3 -m http.server 8765 --bin
 
 ## Doplneni fotografii
 
-Fotografie jsou ve slozce `Images/` (velke I zachovejte i na hostingu). `Jana.png` je portret v banneru; `svatba1.jpeg` az `svatba4.jpeg` jsou svatebni ukazky, `Večerní.jpeg` a `vecerni-2.jpeg` vecerni, `Ples.jpeg` plesova, `denni .jpeg` denni a `fotoproměna.jpeg` s `fotopoměna 2.jpeg` jsou dalsi promeny. Homepage zobrazuje vyber sesti ruznych looku; galerie obsahuje vsech deset fotografii liceni a filtry podle kategorie.
+Fotografie jsou ve slozce `Images/` (velke I zachovejte i na hostingu). `Jana.png` a `jana upsacale.jpeg` jsou dve velikosti portretu v banneru; `svatba1.jpeg` az `svatba4.jpeg` jsou svatebni ukazky, `Večerní.jpeg` a `vecerni-2.jpeg` vecerni, `Ples.jpeg` plesova, `denni .jpeg` denni a `fotoproměna.jpeg` s `fotopoměna 2.jpeg` jsou dalsi promeny. Homepage zobrazuje vyber sesti ruznych looku; galerie obsahuje vsech deset fotografii liceni a filtry podle kategorie.
 
-Pri pridani dalsi fotografie doplnte prislusne `.gallery-item` v `galerie.html`, nastavte `data-category`, `src`, `alt`, skutecne rozmery a popisky. Samotne pridani souboru do slozky novou polozku nevytvori. Portfolio ma ctvercove nahledy s `object-fit: contain`, aby kolaze pred a po zustaly cele; portret v predstaveni ma pomer 4:5. Pouzijte optimalizovane WebP nebo AVIF s JPEG zalohou podle potreby.
+Pri pridani dalsi fotografie doplnte prislusne `.gallery-item` v `galerie.html`, nastavte `data-category`, `src`, `alt`, skutecne rozmery a popisky. Samotne pridani souboru do slozky novou polozku nevytvori. Portfolio ma ctvercove nahledy s `object-fit: contain`, aby kolaze pred a po zustaly cele; srovnani v predstaveni prekryva dve poloviny souboru `denni .jpeg` a umoznuje posouvat delici caru i klavesnici. Pouzijte optimalizovane WebP nebo AVIF s JPEG zalohou podle potreby.
 
 V galerii muzete na tlacitko `.gallery-item` pridat `data-full="Images/fotografie-ve-vetsim-rozliseni.webp"`. Lightbox jinak pouzije stejnou fotografii jako nahled. Na skutecne fotky nepridavejte barevne tridy `tone-sage` a `tone-deep`, aby se nemenily barvy make-upu.
 
 ## Kontakt a odesilani
 
-Kontakty, lokalita ani socialni profily nebyly dodany, proto web neobsahuje vymyslene udaje. V `kontakt.html` nahradte texty kontaktu odkazy `mailto:`, `tel:` a skutecnymi URL Instagramu a Facebooku.
+Kontakty, lokalita ani socialni profily nebyly dodany, proto web neobsahuje vymyslene udaje. Do `kontakt.html` po potvrzeni doplnte odkazy `mailto:`, `tel:` a skutecnymi URL Instagramu a Facebooku.
 
 Formular pouziva primo REST API [EmailJS](https://www.emailjs.com/docs/rest-api/send/), bez dalsi knihovny nebo buildu. V `kontakt.html` je vyplnena sluzba `service_dk5npqe`, sablona `template_lke91nn` a verejny klic uctu. Prijemce je v EmailJS nastaveny napevno na `sekerabka@gmail.com`. Pri nedostupnosti sluzby lze poptavku stahnout nebo otevrit v e-mailove aplikaci a samostatne odeslat. Pokud nektery verejny identifikator chybi, data se do API neposilaji a nabidne se tato alternativa.
 

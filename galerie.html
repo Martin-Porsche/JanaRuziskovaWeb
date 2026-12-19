@@ -1,46 +1,354 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="cs">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfolio Jany Růžičkové. Ukázky svatebního, denního, večerního a plesového líčení i foto proměn.">
-  <meta name="theme-color" content="#fdf0f3">
-  <title>Portfolio | Jana Růžičková</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=photos-20261106">
-  <script src="script.js" defer></script>
-</head>
-<body>
-  <a class="skip-link" href="#obsah">Přejít na obsah</a>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Jana Růžičková, úvod"><span>Jana Růžičková<span class="brand-dot">.</span></span><small>MAKE-UP ARTIST</small></a>
-    <button class="menu-toggle" type="button" aria-label="Otevřít menu" aria-controls="main-nav" aria-expanded="false"><span></span><span></span></button>
-    <nav id="main-nav" class="main-nav" aria-label="Hlavní navigace"><a href="index.html">Úvod</a><a href="sluzby.html">Služby & ceník</a><a href="galerie.html" aria-current="page">Portfolio</a><a href="kontakt.html" class="nav-cta">Domluvit líčení <span aria-hidden="true">↗</span></a></nav>
-  </header>
-  <main id="obsah">
-    <section class="page-intro"><div class="wrap"><p class="eyebrow">PORTFOLIO</p><h1>Každá tvář.<br><em>Jiný příběh.</em></h1><p>Svatební, denní, večerní i plesové líčení a foto proměny, které podtrhnou vaši přirozenou krásu.</p></div></section>
-    <section class="section wrap" aria-label="Galerie líčení">
-      <div class="filters" role="group" aria-label="Filtrovat portfolio"><button class="filter" data-filter="all" type="button" aria-pressed="true">Všechny looky</button><button class="filter" data-filter="svatebni" type="button" aria-pressed="false">Svatební</button><button class="filter" data-filter="vecerni" type="button" aria-pressed="false">Večerní</button><button class="filter" data-filter="ples" type="button" aria-pressed="false">Plesové</button><button class="filter" data-filter="denni" type="button" aria-pressed="false">Denní</button><button class="filter" data-filter="foto" type="button" aria-pressed="false">Proměny</button></div>
-      <div class="gallery-grid">
-        <button type="button" class="gallery-item" data-category="svatebni" data-caption="Svatební líčení" aria-label="Zvětšit svatební líčení"><span class="work-image"><img src="Images/svatba1.jpeg" alt="Ukázka svatebního líčení" width="1800" height="1800"></span><span class="work-caption"><span class="work-title">Svatební líčení</span><span>SVATEBNÍ LÍČENÍ</span></span></button>
-        <button type="button" class="gallery-item" data-category="svatebni" data-caption="Svatební líčení" aria-label="Zvětšit svatební líčení"><span class="work-image"><img src="Images/svatba2.jpeg" alt="Ukázka svatebního líčení" width="1800" height="1800"></span><span class="work-caption"><span class="work-title">Svatební líčení</span><span>SVATEBNÍ LÍČENÍ</span></span></button>
-        <button type="button" class="gallery-item" data-category="svatebni" data-caption="Svatební líčení" aria-label="Zvětšit svatební líčení"><span class="work-image"><img src="Images/svatba3.jpeg" alt="Ukázka svatebního líčení" width="1800" height="1800"></span><span class="work-caption"><span class="work-title">Svatební líčení</span><span>SVATEBNÍ LÍČENÍ</span></span></button>
-        <button type="button" class="gallery-item" data-category="svatebni" data-caption="Svatební líčení" aria-label="Zvětšit svatební líčení"><span class="work-image"><img src="Images/svatba4.jpeg" alt="Ukázka svatebního líčení" width="1440" height="1800" loading="lazy"></span><span class="work-caption"><span class="work-title">Svatební líčení</span><span>SVATEBNÍ LÍČENÍ</span></span></button>
-        <button type="button" class="gallery-item" data-category="vecerni" data-caption="Večer s jiskrou · Večerní líčení" aria-label="Zvětšit večerní líčení"><span class="work-image"><img src="Images/Večerní.jpeg" alt="Večerní líčení před a po" width="1800" height="1800" loading="lazy"></span><span class="work-caption"><span class="work-title">Večer s jiskrou</span><span>VEČERNÍ LÍČENÍ</span></span></button>
-        <button type="button" class="gallery-item" data-category="vecerni" data-caption="Večerní líčení · Jemný kouřový pohled" aria-label="Zvětšit večerní líčení s kouřovým pohledem"><span class="work-image"><img src="Images/vecerni-2.jpeg" alt="Večerní líčení s kouřovým pohledem, před a po" width="1800" height="1800" loading="lazy"></span><span class="work-caption"><span class="work-title">Kouřový pohled</span><span>VEČERNÍ LÍČENÍ</span></span></button>
-        <button type="button" class="gallery-item" data-category="ples" data-caption="Na parket s jistotou · Plesové líčení" aria-label="Zvětšit plesové líčení"><span class="work-image"><img src="Images/Ples.jpeg" alt="Plesové líčení před a po" width="1800" height="1800" loading="lazy"></span><span class="work-caption"><span class="work-title">Na parket s jistotou</span><span>PLESOVÉ LÍČENÍ</span></span></button>
-        <button type="button" class="gallery-item" data-category="denni" data-caption="Denní líčení · Přirozená proměna" aria-label="Zvětšit ukázku denního líčení"><span class="work-image"><img src="Images/denni%20.jpeg" alt="Přirozené denní líčení před a po" width="1800" height="1800" loading="lazy"></span><span class="work-caption"><span class="work-title">Lehký denní look</span><span>DENNÍ LÍČENÍ</span></span></button>
-        <button type="button" class="gallery-item" data-category="foto" data-caption="Foto make-up · Proměna pro objektiv" aria-label="Zvětšit foto make-up"><span class="work-image"><img src="Images/fotoproměna.jpeg" alt="Proměna líčení pro focení, před a po" width="1800" height="1800" loading="lazy"></span><span class="work-caption"><span class="work-title">Proměna pro objektiv</span><span>FOTO MAKE-UP</span></span></button>
-        <button type="button" class="gallery-item" data-category="foto" data-caption="Foto make-up · Výraz očí" aria-label="Zvětšit výrazné foto líčení"><span class="work-image"><img src="Images/fotopoměna%202.jpeg" alt="Výrazné foto líčení před a po" width="1800" height="1800" loading="lazy"></span><span class="work-caption"><span class="work-title">Výraz očí</span><span>FOTO MAKE-UP</span></span></button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portfolio Jany Růžičkové. Ukázky svatebního, denního, večerního a plesového líčení i foto proměn."
+    />
+    <meta name="theme-color" content="#fcf7f4" />
+    <title>Portfolio | Jana Růžičková</title>
+    <link rel="icon" href="Images/monogram.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#obsah">Přejít na obsah</a>
+    <header class="site-header">
+      <div class="header-inner wrap">
+        <a class="brand" href="index.html">
+          <img src="Images/monogram.svg" width="54" height="51" alt="" />
+          <span>
+            Jana Růžičková
+            <small>Make-up artist</small>
+          </span>
+        </a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Otevřít menu"
+          aria-controls="main-nav"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+        <nav id="main-nav" class="main-nav" aria-label="Hlavní navigace">
+          <a href="index.html">Úvod</a>
+          <a href="index.html#o-mne">O mně</a>
+          <a href="sluzby.html">Služby a ceník</a>
+          <a href="galerie.html" aria-current="page">Portfolio</a>
+          <a href="kontakt.html" class="nav-cta">
+            Kontakt
+            <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
+          </a>
+        </nav>
       </div>
-      <p class="gallery-count" aria-live="polite" data-gallery-count>10 ukázek</p>
-      <noscript><p>Pro zvětšování a filtrování fotografií je potřeba zapnout JavaScript.</p></noscript>
-    </section>
-    <section class="booking-band"><div class="wrap reveal"><p class="eyebrow">INSPIRACE PRO VÁŠ LOOK</p><h2>Jaký bude <em>ten váš?</em></h2><p>Vaše oblíbené líčení může být začátkem naší společné představy.</p><a class="button" href="kontakt.html">Domluvit líčení <span aria-hidden="true">↗</span></a></div></section>
-  </main>
-  <footer class="site-footer wrap"><a class="brand" href="index.html"><span>Jana Růžičková<span class="brand-dot">.</span></span><small>MAKE-UP ARTIST</small></a><p>S citem. S lehkostí. Pro vás.</p><a href="kontakt.html">Kontakt <span aria-hidden="true">↗</span></a><small class="copyright">© <span data-year>2026</span> Jana Růžičková</small></footer>
-  <dialog class="lightbox" aria-labelledby="lightbox-caption"><div class="lightbox-inner"><div class="lightbox-top"><span data-lightbox-count></span><button type="button" class="icon-button lightbox-close" aria-label="Zavřít fotografii" title="Zavřít fotografii">×</button></div><div class="lightbox-stage"><img class="lightbox-image" src="Images/svatba1.jpeg" alt=""><button type="button" class="icon-button lightbox-prev" aria-label="Předchozí fotografie" title="Předchozí fotografie">←</button><button type="button" class="icon-button lightbox-next" aria-label="Další fotografie" title="Další fotografie">→</button></div><p id="lightbox-caption" class="lightbox-caption" aria-live="polite"></p></div></dialog>
-</body>
+    </header>
+    <main id="obsah">
+      <div class="page-intro wrap">
+        <p class="eyebrow">Portfolio</p>
+        <h1>
+          Před
+          <em>a po</em>
+        </h1>
+        <p>Vyberte si příležitost. Každou fotku si můžete zvětšit a prohlédnout zblízka.</p>
+      </div>
+      <section class="portfolio wrap" aria-label="Galerie líčení">
+        <div class="filters" role="group" aria-label="Filtrovat portfolio">
+          <button class="filter" data-filter="all" type="button" aria-pressed="true">Vše</button>
+          <button class="filter" data-filter="svatebni" type="button" aria-pressed="false">Svatební</button>
+          <button class="filter" data-filter="vecerni" type="button" aria-pressed="false">Večerní</button>
+          <button class="filter" data-filter="ples" type="button" aria-pressed="false">Plesové</button>
+          <button class="filter" data-filter="denni" type="button" aria-pressed="false">Denní</button>
+          <button class="filter" data-filter="foto" type="button" aria-pressed="false">Focení</button>
+        </div>
+        <div class="gallery-grid">
+          <button
+            type="button"
+            class="gallery-item"
+            data-category="svatebni"
+            data-caption="Měděné stíny · Svatební líčení před a po"
+            aria-label="Zvětšit fotografii – Měděné stíny, svatební líčení před a po"
+          >
+            <span class="work-image">
+              <img
+                src="Images/svatba1.jpeg"
+                alt="Svatební líčení před a po"
+                width="1800"
+                height="1800"
+                loading="lazy"
+              />
+            </span>
+            <span class="work-caption">
+              Měděné stíny
+              <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 12h17m-7-7 7 7-7 7" />
+              </svg>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="gallery-item"
+            data-category="vecerni"
+            data-caption="Kouřový pohled · Večerní líčení před a po"
+            aria-label="Zvětšit fotografii – Kouřový pohled, večerní líčení před a po"
+          >
+            <span class="work-image">
+              <img
+                src="Images/vecerni-2.jpeg"
+                alt="Večerní líčení před a po"
+                width="1800"
+                height="1800"
+                loading="lazy"
+              />
+            </span>
+            <span class="work-caption">
+              Kouřový pohled
+              <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 12h17m-7-7 7 7-7 7" />
+              </svg>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="gallery-item"
+            data-category="denni"
+            data-caption="Lehké denní líčení · Denní líčení před a po"
+            aria-label="Zvětšit fotografii – Lehké denní líčení, denní líčení před a po"
+          >
+            <span class="work-image">
+              <img src="Images/denni%20.jpeg" alt="Denní líčení před a po" width="1800" height="1800" loading="lazy" />
+            </span>
+            <span class="work-caption">
+              Lehké denní líčení
+              <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 12h17m-7-7 7 7-7 7" />
+              </svg>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="gallery-item"
+            data-category="svatebni"
+            data-caption="Jemné kouřové líčení · Svatební líčení před a po"
+            aria-label="Zvětšit fotografii – Jemné kouřové líčení, svatební líčení před a po"
+          >
+            <span class="work-image">
+              <img
+                src="Images/svatba3.jpeg"
+                alt="Svatební líčení před a po"
+                width="1800"
+                height="1800"
+                loading="lazy"
+              />
+            </span>
+            <span class="work-caption">
+              Jemné kouřové líčení
+              <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 12h17m-7-7 7 7-7 7" />
+              </svg>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="gallery-item"
+            data-category="foto"
+            data-caption="Výrazné oční linky · Líčení na focení před a po"
+            aria-label="Zvětšit fotografii – Výrazné oční linky, líčení na focení před a po"
+          >
+            <span class="work-image">
+              <img
+                src="Images/fotopoměna%202.jpeg"
+                alt="Líčení na focení před a po"
+                width="1800"
+                height="1800"
+                loading="lazy"
+              />
+            </span>
+            <span class="work-caption">
+              Výrazné oční linky
+              <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 12h17m-7-7 7 7-7 7" />
+              </svg>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="gallery-item"
+            data-category="vecerni"
+            data-caption="Večer s jiskrou · Večerní líčení před a po"
+            aria-label="Zvětšit fotografii – Večer s jiskrou, večerní líčení před a po"
+          >
+            <span class="work-image">
+              <img src="Images/Večerní.jpeg" alt="Večerní líčení před a po" width="1800" height="1800" loading="lazy" />
+            </span>
+            <span class="work-caption">
+              Večer s jiskrou
+              <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 12h17m-7-7 7 7-7 7" />
+              </svg>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="gallery-item"
+            data-category="svatebni"
+            data-caption="Přirozený odstín rtů · Svatební líčení před a po"
+            aria-label="Zvětšit fotografii – Přirozený odstín rtů, svatební líčení před a po"
+          >
+            <span class="work-image">
+              <img
+                src="Images/svatba4.jpeg"
+                alt="Svatební líčení před a po"
+                width="1440"
+                height="1800"
+                loading="lazy"
+              />
+            </span>
+            <span class="work-caption">
+              Přirozený odstín rtů
+              <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 12h17m-7-7 7 7-7 7" />
+              </svg>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="gallery-item"
+            data-category="ples"
+            data-caption="Líčení na ples · Plesové líčení před a po"
+            aria-label="Zvětšit fotografii – Líčení na ples, plesové líčení před a po"
+          >
+            <span class="work-image">
+              <img src="Images/Ples.jpeg" alt="Plesové líčení před a po" width="1800" height="1800" loading="lazy" />
+            </span>
+            <span class="work-caption">
+              Líčení na ples
+              <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 12h17m-7-7 7 7-7 7" />
+              </svg>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="gallery-item"
+            data-category="foto"
+            data-caption="Před objektivem · Líčení na focení před a po"
+            aria-label="Zvětšit fotografii – Před objektivem, líčení na focení před a po"
+          >
+            <span class="work-image">
+              <img
+                src="Images/fotoproměna.jpeg"
+                alt="Líčení na focení před a po"
+                width="1800"
+                height="1800"
+                loading="lazy"
+              />
+            </span>
+            <span class="work-caption">
+              Před objektivem
+              <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 12h17m-7-7 7 7-7 7" />
+              </svg>
+            </span>
+          </button>
+          <button
+            type="button"
+            class="gallery-item"
+            data-category="svatebni"
+            data-caption="Sytě červené rty · Svatební líčení před a po"
+            aria-label="Zvětšit fotografii – Sytě červené rty, svatební líčení před a po"
+          >
+            <span class="work-image">
+              <img
+                src="Images/svatba2.jpeg"
+                alt="Svatební líčení před a po"
+                width="1800"
+                height="1800"
+                loading="lazy"
+              />
+            </span>
+            <span class="work-caption">
+              Sytě červené rty
+              <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 12h17m-7-7 7 7-7 7" />
+              </svg>
+            </span>
+          </button>
+        </div>
+        <p class="gallery-count" aria-live="polite" data-gallery-count>10 ukázek</p>
+        <noscript><p>Pro zvětšování a filtrování fotografií je potřeba zapnout JavaScript.</p></noscript>
+      </section>
+      <section class="booking-band">
+        <div class="wrap reveal">
+          <h2>
+            Na co se
+            <em>chystáte?</em>
+          </h2>
+          <p>Napište mi datum a místo. Ozvu se vám a doladíme spolu podrobnosti.</p>
+          <a class="button" href="kontakt.html">
+            Domluvit líčení
+            <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
+          </a>
+        </div>
+      </section>
+    </main>
+    <dialog class="lightbox" aria-labelledby="lightbox-caption">
+      <div class="lightbox-inner">
+        <div class="lightbox-top">
+          <span data-lightbox-count></span>
+          <button
+            type="button"
+            class="icon-button lightbox-close"
+            aria-label="Zavřít fotografii"
+            title="Zavřít fotografii"
+          >
+            ×
+          </button>
+        </div>
+        <div class="lightbox-stage">
+          <img class="lightbox-image" src="Images/svatba1.jpeg" alt="" />
+          <button
+            type="button"
+            class="icon-button lightbox-prev"
+            aria-label="Předchozí fotografie"
+            title="Předchozí fotografie"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            class="icon-button lightbox-next"
+            aria-label="Další fotografie"
+            title="Další fotografie"
+          >
+            →
+          </button>
+        </div>
+        <p id="lightbox-caption" class="lightbox-caption" aria-live="polite"></p>
+      </div>
+    </dialog>
+    <footer class="site-footer wrap">
+      <a class="brand" href="index.html">
+        <img src="Images/monogram.svg" width="54" height="51" alt="" />
+        <span>
+          Jana Růžičková
+          <small>Make-up artist</small>
+        </span>
+      </a>
+      <nav aria-label="Odkazy v zápatí">
+        <a href="sluzby.html">Služby a ceník</a>
+        <a href="galerie.html">Portfolio</a>
+        <a href="kontakt.html">Kontakt</a>
+      </nav>
+      <small>
+        ©
+        <span data-year>2026</span>
+        Jana Růžičková
+      </small>
+    </footer>
+  </body>
 </html>
