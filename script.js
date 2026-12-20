@@ -6,7 +6,10 @@ const comparison = document.querySelector(".compare-view");
 if (comparison) {
   const slider = comparison.querySelector("input");
   function updateComparison() {
-    comparison.style.setProperty("--split", slider.value + "%");
+    const split = Number(slider.value);
+    comparison.style.setProperty("--split", split + "%");
+    comparison.toggleAttribute("data-hide-before", split < 20);
+    comparison.toggleAttribute("data-hide-after", split > 80);
     slider.setAttribute("aria-valuetext", slider.value + " % před líčením, " + (100 - slider.value) + " % po líčení");
   }
   slider.addEventListener("input", updateComparison);
@@ -15,27 +18,35 @@ if (comparison) {
 
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".main-nav");
+const desktopNav = window.matchMedia("(min-width: 56.25em)");
+const menuBackground = [...document.querySelectorAll(".skip-link, .header-inner > .brand, main, footer")];
 
 function closeMenu(restoreFocus = false) {
   if (!menuButton || !navigation) return;
   menuButton.setAttribute("aria-expanded", "false");
   menuButton.setAttribute("aria-label", "Otevřít menu");
   navigation.classList.remove("is-open");
+  if (restoreFocus) menuButton.focus({ preventScroll: true });
+  navigation.inert = !desktopNav.matches;
   document.body.classList.remove("locked");
-  if (restoreFocus) menuButton.focus();
+  menuBackground.forEach((element) => { element.inert = false; });
 }
 
 if (menuButton && navigation) {
+  navigation.inert = !desktopNav.matches;
   menuButton.addEventListener("click", () => {
     const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-    if (isOpen) return closeMenu();
+    if (isOpen) return closeMenu(true);
     menuButton.setAttribute("aria-expanded", "true");
     menuButton.setAttribute("aria-label", "Zavřít menu");
+    navigation.inert = false;
     navigation.classList.add("is-open");
     document.body.classList.add("locked");
+    menuBackground.forEach((element) => { element.inert = true; });
+    navigation.querySelector("a")?.focus({ preventScroll: true });
   });
   navigation.addEventListener("click", (event) => {
-    if (event.target.closest("a")) closeMenu();
+    if (event.target.closest("a") && !desktopNav.matches) closeMenu(true);
   });
   document.addEventListener("keydown", (event) => {
     if (menuButton.getAttribute("aria-expanded") !== "true") return;
@@ -53,8 +64,9 @@ if (menuButton && navigation) {
       }
     }
   });
-  window.matchMedia("(min-width: 900px)").addEventListener("change", (event) => {
-    if (event.matches) closeMenu();
+  desktopNav.addEventListener("change", () => {
+    const focusWasInMenu = navigation.contains(document.activeElement);
+    closeMenu(!desktopNav.matches && focusWasInMenu);
   });
 }
 
@@ -86,6 +98,42 @@ if (galleryItems.length && lightbox) {
   const caption = lightbox.querySelector(".lightbox-caption");
   const counter = lightbox.querySelector("[data-lightbox-count]");
 
+  const photo = lightbox.querySelector(".lightbox-photo");
+  const pairLabels = photo.querySelector(".lightbox-pair-labels");
+  const modes = lightbox.querySelector(".lightbox-modes");
+  const modeButtons = [...modes.querySelectorAll("[data-view]")];
+  const inquiryLink = lightbox.querySelector(".lightbox-link");
+  const filterLink = document.querySelector(".filter-link");
+  const inquiries = {
+    svatebni: ["svatebni", "Poptat svatební líčení"],
+    vecerni: ["vecerni", "Poptat večerní líčení"],
+    ples: ["vecerni", "Poptat plesové líčení"],
+    foto: ["foto", "Poptat líčení na focení"],
+    denni: ["jine", "Zeptat se na denní líčení", "denni"]
+  };
+
+  function updateInquiry(link, category) {
+    const inquiry = inquiries[category];
+    const params = new URLSearchParams();
+    if (inquiry) params.set("sluzba", inquiry[0]);
+    if (inquiry?.[2]) params.set("dotaz", inquiry[2]);
+    const query = params.toString();
+    link.href = query ? "kontakt.html?" + query : "kontakt.html";
+    link.textContent = inquiry ? inquiry[1] : "Poptat líčení";
+  }
+
+  function setView(view) {
+    const item = visibleItems[activeIndex];
+    const label = { before: "před líčením", after: "po líčení", both: "před a po líčení" };
+    photo.dataset.view = view;
+    if (pairLabels) pairLabels.hidden = modes.hidden || view !== "both";
+    image.alt = modes.hidden ? item.querySelector("img").alt : item.dataset.caption + ", " + label[view];
+    modeButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.view === view));
+    });
+  }
+  modeButtons.forEach((button) => button.addEventListener("click", () => setView(button.dataset.view)));
+
   function showImage(index) {
     activeIndex = (index + visibleItems.length) % visibleItems.length;
     const item = visibleItems[activeIndex];
@@ -103,18 +151,31 @@ if (galleryItems.length && lightbox) {
     } else {
       image.src = original;
     }
-    image.alt = thumbnail.alt;
+    modes.hidden = !item.hasAttribute("data-pair");
+    photo.style.setProperty("--focus", item.style.getPropertyValue("--focus"));
+    photo.style.setProperty("--short-focus", item.style.getPropertyValue("--short-focus"));
+    const defaultView = window.matchMedia("(max-width: 42em)").matches ? "after" : "both";
+    setView(modes.hidden ? "both" : lightbox.open ? photo.dataset.view : defaultView);
+    updateInquiry(inquiryLink, item.dataset.category);
     for (const control of lightbox.querySelectorAll(".lightbox-prev, .lightbox-next")) {
       control.hidden = visibleItems.length === 1;
     }
-    caption.textContent = item.dataset.caption;
+    const position = document.createElement("span");
+    position.className = "sr-only";
+    position.textContent = `, fotografie ${activeIndex + 1} z ${visibleItems.length}`;
+    caption.replaceChildren(item.dataset.caption, position);
     counter.textContent = `${activeIndex + 1} / ${visibleItems.length}`;
   }
 
-  galleryItems.forEach((item) => item.addEventListener("click", () => {
+  galleryItems.forEach((item) => item.addEventListener("click", (event) => {
+    const index = visibleItems.indexOf(item);
+    if (index < 0 || typeof lightbox.showModal !== "function" || event.defaultPrevented ||
+        event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
     opener = item;
-    showImage(visibleItems.indexOf(item));
+    showImage(index);
     lightbox.showModal();
+    lightbox.scrollTop = 0;
     document.body.classList.add("locked");
     lightbox.querySelector(".lightbox-close").focus();
   }));
@@ -138,6 +199,7 @@ if (galleryItems.length && lightbox) {
     }
   });
   image.addEventListener("touchstart", (event) => {
+    if (event.touches.length > 1) { touchStart = null; return; }
     const touch = event.changedTouches[0];
     touchStart = { x: touch.clientX, y: touch.clientY };
   }, { passive: true });
@@ -162,6 +224,8 @@ if (galleryItems.length && lightbox) {
         item.hidden = button.dataset.filter !== "all" && item.dataset.category !== button.dataset.filter;
       });
       visibleItems = galleryItems.filter((item) => !item.hidden);
+      updateInquiry(filterLink, button.dataset.filter);
+      filterLink.hidden = button.dataset.filter === "all";
       document.querySelector("[data-gallery-count]").textContent = `${visibleItems.length} ${visibleItems.length === 1 ? "ukázka" : visibleItems.length < 5 ? "ukázky" : "ukázek"}`;
     });
   });
@@ -178,36 +242,66 @@ if (form) {
   const today = new Date();
   dateInput.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
   const serviceInput = form.elements.namedItem("service");
-  const requestedService = new URLSearchParams(location.search).get("sluzba");
-  if ([...serviceInput.options].some((option) => option.value === requestedService)) {
-    serviceInput.value = requestedService;
+  const inquiryParams = new URLSearchParams(location.search);
+  const requestedService = inquiryParams.get("sluzba");
+  const asksAboutDayMakeup = requestedService === "jine" && inquiryParams.get("dotaz") === "denni";
+  const messageHint = form.querySelector("#message-hint");
+  const defaultHint = messageHint.textContent;
+  const hints = {
+    svatebni: "V kolik potřebujete být připravená? Budu líčit jen vás, nebo i někoho dalšího? Napište mi také, jestli chcete zkoušku.",
+    vecerni: "Na jakou akci se chystáte a co byste ráda zvýraznila?",
+    foto: "Co budete fotit? Pokud máte představu o líčení, přidejte klidně odkaz na fotku.",
+    kurz: "Co byste se ráda naučila a s čím si při líčení nevíte rady?"
+  };
+  function updateHint() {
+    messageHint.textContent = asksAboutDayMakeup && serviceInput.value === "jine"
+      ? "Ptáte se na denní líčení. Napište, kdy ho potřebujete a jaký vzhled byste si přála."
+      : hints[serviceInput.value] || defaultHint;
   }
+  function selectService() {
+    if ([...serviceInput.options].some((option) => option.value === requestedService)) {
+      serviceInput.value = requestedService;
+    }
+    updateHint();
+  }
+  serviceInput.addEventListener("change", updateHint);
+  selectService();
+  const progress = document.querySelector("[data-form-progress]");
   const status = form.querySelector(".form-status");
   const result = form.querySelector("[data-form-result]");
   const emailButton = form.querySelector("[data-email]");
   const downloadButton = form.querySelector("[data-download]");
-  const homeLink = form.querySelector("[data-form-home]");
+  const formFields = form.querySelector(".form-fields");
+  const newRequest = form.querySelector("[data-new-request]");
   const submitLabel = form.querySelector("[data-submit-label]");
   const idleLabel = submitLabel.textContent;
   let preparedMessage = "";
   let isSubmitting = false;
 
-  window.addEventListener("pageshow", () => {
-    isSubmitting = false;
-    submitButton.disabled = false;
-    fields.forEach((field) => { field.disabled = false; });
-    form.removeAttribute("aria-busy");
-    submitLabel.textContent = idleLabel;
+  window.addEventListener("pageshow", updateHint);
+
+  newRequest.addEventListener("click", () => {
     status.hidden = true;
+    formFields.hidden = false;
+    selectService();
+    serviceInput.focus();
   });
 
-  function showStatus(state, message, showAlternatives = false) {
+  function showStatus(state, message, showAlternatives = false, focusResult = true) {
+    const success = state === "success";
     status.dataset.state = state;
     result.textContent = message;
     downloadButton.hidden = !showAlternatives;
     emailButton.hidden = !showAlternatives;
-    homeLink.hidden = state !== "success";
+    newRequest.hidden = !success;
+    formFields.hidden = success;
     status.hidden = false;
+    if (focusResult) {
+      status.focus({ preventScroll: true });
+      status.scrollIntoView({ block: "center", behavior: "instant" });
+    } else if (progress) {
+      progress.textContent = message;
+    }
   }
 
   function validateField(field) {
@@ -251,7 +345,9 @@ if (form) {
       return;
     }
     const values = new FormData(form);
-    const selectedService = serviceInput.selectedOptions[0].textContent;
+    const selectedService = asksAboutDayMakeup && serviceInput.value === "jine"
+      ? "Dotaz na denní líčení"
+      : serviceInput.selectedOptions[0].textContent;
     const selectedDate = dateInput.value ? new Date(`${dateInput.value}T12:00:00`).toLocaleDateString("cs-CZ") : "Po domluvě";
     preparedMessage = [
       "Dobrý den, Jano,", "", "ráda bych poptala líčení:", "",
@@ -270,7 +366,7 @@ if (form) {
         publicKey: form.dataset.emailjsPublicKey.trim()
       };
       if (!emailService.serviceId || !emailService.templateId || !emailService.publicKey) {
-        showStatus("notice", "Poptávka je připravená, ale přímé odesílání zatím není nastavené. Odešlete ji prosím tlačítkem Otevřít e-mail ve své e-mailové aplikaci. Termín potvrdíme až po domluvě.", true);
+        showStatus("notice", "Přímé odeslání není dostupné. Otevřete připravený e-mail a odešlete ho ze své schránky.", true);
         return;
       }
       const payload = {
@@ -292,13 +388,17 @@ if (form) {
         return;
       }
       isSubmitting = true;
-      submitButton.disabled = true;
+      if (fields.includes(document.activeElement)) submitButton.focus({ preventScroll: true });
+      submitButton.setAttribute("aria-disabled", "true");
       fields.forEach((field) => { field.disabled = true; });
       form.setAttribute("aria-busy", "true");
       submitLabel.textContent = "Odesílání…";
-      showStatus("pending", "Odesíláme vaši poptávku…");
+      status.hidden = true;
+      if (progress) progress.textContent = "Odesíláme vaši poptávku…";
+      const uncertainDelivery = "Odeslání se nepodařilo potvrdit. Údaje zůstaly vyplněné. Pokud zprávu pošlete znovu, může dorazit dvakrát.";
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 20000);
+      let outcome = ["error", uncertainDelivery, true];
       try {
         const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
           method: "POST",
@@ -307,35 +407,28 @@ if (form) {
           signal: controller.signal
         });
         const responseText = await response.text();
-        if (response.status !== 200 || responseText.trim() !== "OK") {
-          const reason = response.status === 429
-            ? "Byl dosažen limit odesílání. Zkuste to později nebo použijte e-mailovou aplikaci."
-            : [400, 401, 403, 404, 422].includes(response.status)
-              ? "E-mailová služba poptávku odmítla. Je potřeba ověřit nastavení odesílání."
-              : "E-mailová služba nepotvrdila přijetí poptávky.";
-          throw new Error(`EmailJS (HTTP ${response.status}): ${reason}`);
+        if (response.status === 200 && responseText.trim() === "OK") {
+          form.reset();
+          preparedMessage = "";
+          outcome = ["success", "Děkuji za poptávku. Ozvu se vám na uvedený e-mail. Termín zatím není potvrzený."];
+        } else if (response.status >= 400 && response.status < 500 && response.status !== 408) {
+          outcome = ["error", "Zprávu se nepodařilo odeslat. Údaje zůstaly vyplněné. Otevřete připravený e-mail a odešlete ho ze své schránky.", true];
         }
-        showStatus("success", "Děkuji za zprávu! Poptávka je odeslaná. Ozvu se vám, abychom si potvrdily termín.");
-        form.reset();
-        preparedMessage = "";
-      } catch (error) {
-        const reason = error.name === "AbortError"
-          ? "Služba neodpověděla do 20 sekund."
-          : error.message.startsWith("EmailJS (HTTP ")
-            ? error.message
-            : "Spojení se službou selhalo nebo služba nevrátila platnou odpověď. Zkontrolujte internet a případné blokování požadavků rozšířením prohlížeče.";
-        showStatus("error", `Odeslání se nepodařilo potvrdit. ${reason} Vaše údaje zůstaly ve formuláři. Můžete ji odeslat ze své e-mailové aplikace. Při opakování může přijít duplicitní zpráva.`, true);
+      } catch {
+        // A lost connection cannot establish whether the request was delivered.
       } finally {
         clearTimeout(timeout);
         fields.forEach((field) => { field.disabled = false; });
-        submitButton.disabled = false;
+        submitButton.removeAttribute("aria-disabled");
         submitLabel.textContent = idleLabel;
         form.removeAttribute("aria-busy");
+        if (progress) progress.textContent = "";
         isSubmitting = false;
       }
+      showStatus(outcome[0], outcome[1], outcome[2], form.contains(document.activeElement));
       return;
     }
-    showStatus("notice", "Poptávka je připravená, ale nebyla odeslána. Pro přímé odesílání otevřete web přes hosting nebo místní webový server. Nyní ji můžete otevřít ve své e-mailové aplikaci a sami odeslat, nebo stáhnout jako text. Termín je platný až po osobním potvrzení.", true);
+    showStatus("notice", "Z tohoto náhledu zpráva neodešla. Otevřete připravený e-mail a odešlete ho ze své schránky.", true);
   });
 
   form.querySelector("[data-download]").addEventListener("click", () => {

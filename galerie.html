@@ -40,10 +40,7 @@
           <a href="index.html#o-mne">O mně</a>
           <a href="sluzby.html">Služby a ceník</a>
           <a href="galerie.html" aria-current="page">Portfolio</a>
-          <a href="kontakt.html" class="nav-cta">
-            Kontakt
-            <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
-          </a>
+          <a href="kontakt.html" class="nav-cta">Kontakt</a>
         </nav>
       </div>
     </header>
@@ -54,7 +51,6 @@
           Před
           <em>a po</em>
         </h1>
-        <p>Vyberte si příležitost. Každou fotku si můžete zvětšit a prohlédnout zblízka.</p>
       </div>
       <section class="portfolio wrap" aria-label="Galerie líčení">
         <div class="filters" role="group" aria-label="Filtrovat portfolio">
@@ -65,18 +61,22 @@
           <button class="filter" data-filter="denni" type="button" aria-pressed="false">Denní</button>
           <button class="filter" data-filter="foto" type="button" aria-pressed="false">Focení</button>
         </div>
+        <p class="gallery-count" aria-live="polite" aria-atomic="true" data-gallery-count>10 ukázek</p>
+        <a class="filter-link text-link" href="kontakt.html" hidden></a>
         <div class="gallery-grid">
-          <button
-            type="button"
+          <a
+            href="Images/svatba1.jpeg"
             class="gallery-item"
             data-category="svatebni"
-            data-caption="Měděné stíny · Svatební líčení před a po"
-            aria-label="Zvětšit fotografii – Měděné stíny, svatební líčení před a po"
+            data-caption="Měděné stíny"
+            data-pair
+            style="--focus: 32%"
+            aria-label="Měděné stíny: zobrazit líčení před a po"
           >
             <span class="work-image">
               <img
                 src="Images/svatba1.jpeg"
-                srcset="Images/responsive/svatba1-480.webp 480w, Images/responsive/svatba1-840.webp 840w"
+                srcset="Images/responsive/svatba1-480.webp 480w, Images/responsive/svatba1-640.webp 640w, Images/responsive/svatba1-840.webp 840w"
                 sizes="auto, (max-width: 569px) 88vw, (max-width: 979px) 43vw, 29vw"
                 fetchpriority="low"
                 decoding="async"
@@ -88,22 +88,25 @@
             </span>
             <span class="work-caption">
               Měděné stíny
-              <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M3 12h17m-7-7 7 7-7 7" />
+              <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="10" cy="10" r="6.8" />
+                <path d="m15 15 6 6M7 10h6m-3-3v6" />
               </svg>
             </span>
-          </button>
-          <button
-            type="button"
+          </a>
+          <a
+            href="Images/vecerni-2.jpeg"
             class="gallery-item"
             data-category="vecerni"
-            data-caption="Kouřový pohled · Večerní líčení před a po"
-            aria-label="Zvětšit fotografii – Kouřový pohled, večerní líčení před a po"
+            data-caption="Kouřový pohled"
+            data-pair
+            style="--focus: 29%"
+            aria-label="Kouřový pohled: zobrazit líčení před a po"
           >
             <span class="work-image">
               <img
                 src="Images/vecerni-2.jpeg"
-                srcset="Images/responsive/vecerni2-480.webp 480w, Images/responsive/vecerni2-840.webp 840w"
+                srcset="Images/responsive/vecerni2-480.webp 480w, Images/responsive/vecerni2-640.webp 640w, Images/responsive/vecerni2-840.webp 840w"
                 sizes="auto, (max-width: 569px) 88vw, (max-width: 979px) 43vw, 29vw"
                 fetchpriority="low"
                 decoding="async"
@@ -115,22 +118,25 @@
             </span>
             <span class="work-caption">
               Kouřový pohled
-              <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M3 12h17m-7-7 7 7-7 7" />
+              <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="10" cy="10" r="6.8" />
+                <path d="m15 15 6 6M7 10h6m-3-3v6" />
               </svg>
             </span>
-          </button>
-          <button
-            type="button"
+          </a>
+          <a
+            href="Images/denni%20.jpeg"
             class="gallery-item"
             data-category="denni"
-            data-caption="Lehké denní líčení · Denní líčení před a po"
-            aria-label="Zvětšit fotografii – Lehké denní líčení, denní líčení před a po"
+            data-caption="Lehké denní líčení"
+            data-pair
+            style="--focus: 30%"
+            aria-label="Lehké denní líčení: zobrazit líčení před a po"
           >
             <span class="work-image">
               <img
                 src="Images/denni%20.jpeg"
-                srcset="Images/responsive/denni-480.webp 480w, Images/responsive/denni-840.webp 840w"
+                srcset="Images/responsive/denni-480.webp 480w, Images/responsive/denni-640.webp 640w, Images/responsive/denni-840.webp 840w"
                 sizes="auto, (max-width: 569px) 88vw, (max-width: 979px) 43vw, 29vw"
                 fetchpriority="low"
                 decoding="async"
@@ -142,22 +148,25 @@
             </span>
             <span class="work-caption">
               Lehké denní líčení
-              <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M3 12h17m-7-7 7 7-7 7" />
+              <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="10" cy="10" r="6.8" />
+                <path d="m15 15 6 6M7 10h6m-3-3v6" />
               </svg>
             </span>
-          </button>
-          <button
-            type="button"
+          </a>
+          <a
+            href="Images/svatba3.jpeg"
             class="gallery-item"
             data-category="svatebni"
-            data-caption="Jemné kouřové líčení · Svatební líčení před a po"
-            aria-label="Zvětšit fotografii – Jemné kouřové líčení, svatební líčení před a po"
+            data-caption="Jemné kouřové líčení"
+            data-pair
+            style="--focus: 30%"
+            aria-label="Jemné kouřové líčení: zobrazit líčení před a po"
           >
             <span class="work-image">
               <img
                 src="Images/svatba3.jpeg"
-                srcset="Images/responsive/svatba3-480.webp 480w, Images/responsive/svatba3-840.webp 840w"
+                srcset="Images/responsive/svatba3-480.webp 480w, Images/responsive/svatba3-640.webp 640w, Images/responsive/svatba3-840.webp 840w"
                 sizes="auto, (max-width: 569px) 88vw, (max-width: 979px) 43vw, 43vw"
                 fetchpriority="low"
                 decoding="async"
@@ -169,22 +178,25 @@
             </span>
             <span class="work-caption">
               Jemné kouřové líčení
-              <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M3 12h17m-7-7 7 7-7 7" />
+              <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="10" cy="10" r="6.8" />
+                <path d="m15 15 6 6M7 10h6m-3-3v6" />
               </svg>
             </span>
-          </button>
-          <button
-            type="button"
+          </a>
+          <a
+            href="Images/fotopoměna%202.jpeg"
             class="gallery-item"
             data-category="foto"
-            data-caption="Výrazné oční linky · Líčení na focení před a po"
-            aria-label="Zvětšit fotografii – Výrazné oční linky, líčení na focení před a po"
+            data-caption="Výrazné oční linky"
+            data-pair
+            style="--focus: 37%; --short-focus: 46%"
+            aria-label="Výrazné oční linky: zobrazit líčení před a po"
           >
             <span class="work-image">
               <img
                 src="Images/fotopoměna%202.jpeg"
-                srcset="Images/responsive/foto2-480.webp 480w, Images/responsive/foto2-840.webp 840w"
+                srcset="Images/responsive/foto2-480.webp 480w, Images/responsive/foto2-640.webp 640w, Images/responsive/foto2-840.webp 840w"
                 sizes="auto, (max-width: 569px) 88vw, (max-width: 979px) 43vw, 43vw"
                 fetchpriority="low"
                 decoding="async"
@@ -196,22 +208,25 @@
             </span>
             <span class="work-caption">
               Výrazné oční linky
-              <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M3 12h17m-7-7 7 7-7 7" />
+              <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="10" cy="10" r="6.8" />
+                <path d="m15 15 6 6M7 10h6m-3-3v6" />
               </svg>
             </span>
-          </button>
-          <button
-            type="button"
+          </a>
+          <a
+            href="Images/Večerní.jpeg"
             class="gallery-item"
             data-category="vecerni"
-            data-caption="Večer s jiskrou · Večerní líčení před a po"
-            aria-label="Zvětšit fotografii – Večer s jiskrou, večerní líčení před a po"
+            data-caption="Teplé tóny"
+            data-pair
+            style="--focus: 29%"
+            aria-label="Teplé tóny: zobrazit líčení před a po"
           >
             <span class="work-image">
               <img
                 src="Images/Večerní.jpeg"
-                srcset="Images/responsive/vecerni1-480.webp 480w, Images/responsive/vecerni1-840.webp 840w"
+                srcset="Images/responsive/vecerni1-480.webp 480w, Images/responsive/vecerni1-640.webp 640w, Images/responsive/vecerni1-840.webp 840w"
                 sizes="auto, (max-width: 569px) 88vw, (max-width: 979px) 43vw, 43vw"
                 fetchpriority="low"
                 decoding="async"
@@ -222,23 +237,26 @@
               />
             </span>
             <span class="work-caption">
-              Večer s jiskrou
-              <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M3 12h17m-7-7 7 7-7 7" />
+              Teplé tóny
+              <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="10" cy="10" r="6.8" />
+                <path d="m15 15 6 6M7 10h6m-3-3v6" />
               </svg>
             </span>
-          </button>
-          <button
-            type="button"
+          </a>
+          <a
+            href="Images/svatba4.jpeg"
             class="gallery-item"
             data-category="svatebni"
-            data-caption="Přirozený odstín rtů · Svatební líčení před a po"
-            aria-label="Zvětšit fotografii – Přirozený odstín rtů, svatební líčení před a po"
+            data-caption="Přirozený odstín rtů"
+            data-pair
+            style="--focus: 38%"
+            aria-label="Přirozený odstín rtů: zobrazit líčení před a po"
           >
             <span class="work-image">
               <img
                 src="Images/svatba4.jpeg"
-                srcset="Images/responsive/svatba4-480.webp 480w, Images/responsive/svatba4-840.webp 840w"
+                srcset="Images/responsive/svatba4-480.webp 480w, Images/responsive/svatba4-640.webp 640w, Images/responsive/svatba4-840.webp 840w"
                 sizes="auto, (max-width: 569px) 88vw, (max-width: 979px) 43vw, 43vw"
                 fetchpriority="low"
                 decoding="async"
@@ -250,22 +268,25 @@
             </span>
             <span class="work-caption">
               Přirozený odstín rtů
-              <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M3 12h17m-7-7 7 7-7 7" />
+              <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="10" cy="10" r="6.8" />
+                <path d="m15 15 6 6M7 10h6m-3-3v6" />
               </svg>
             </span>
-          </button>
-          <button
-            type="button"
+          </a>
+          <a
+            href="Images/Ples.jpeg"
             class="gallery-item"
             data-category="ples"
-            data-caption="Líčení na ples · Plesové líčení před a po"
-            aria-label="Zvětšit fotografii – Líčení na ples, plesové líčení před a po"
+            data-caption="Plesové líčení"
+            data-pair
+            style="--focus: 33%"
+            aria-label="Plesové líčení: zobrazit líčení před a po"
           >
             <span class="work-image">
               <img
                 src="Images/Ples.jpeg"
-                srcset="Images/responsive/ples-480.webp 480w, Images/responsive/ples-840.webp 840w"
+                srcset="Images/responsive/ples-480.webp 480w, Images/responsive/ples-640.webp 640w, Images/responsive/ples-840.webp 840w"
                 sizes="auto, (max-width: 569px) 88vw, (max-width: 979px) 43vw, 29vw"
                 fetchpriority="low"
                 decoding="async"
@@ -276,23 +297,26 @@
               />
             </span>
             <span class="work-caption">
-              Líčení na ples
-              <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M3 12h17m-7-7 7 7-7 7" />
+              Plesové líčení
+              <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="10" cy="10" r="6.8" />
+                <path d="m15 15 6 6M7 10h6m-3-3v6" />
               </svg>
             </span>
-          </button>
-          <button
-            type="button"
+          </a>
+          <a
+            href="Images/fotoproměna.jpeg"
             class="gallery-item"
             data-category="foto"
-            data-caption="Před objektivem · Líčení na focení před a po"
-            aria-label="Zvětšit fotografii – Před objektivem, líčení na focení před a po"
+            data-caption="Jemné růžové stíny"
+            data-pair
+            style="--focus: 33%"
+            aria-label="Jemné růžové stíny: zobrazit líčení před a po"
           >
             <span class="work-image">
               <img
                 src="Images/fotoproměna.jpeg"
-                srcset="Images/responsive/foto1-480.webp 480w, Images/responsive/foto1-840.webp 840w"
+                srcset="Images/responsive/foto1-480.webp 480w, Images/responsive/foto1-640.webp 640w, Images/responsive/foto1-840.webp 840w"
                 sizes="auto, (max-width: 569px) 88vw, (max-width: 979px) 43vw, 29vw"
                 fetchpriority="low"
                 decoding="async"
@@ -303,23 +327,26 @@
               />
             </span>
             <span class="work-caption">
-              Před objektivem
-              <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M3 12h17m-7-7 7 7-7 7" />
+              Jemné růžové stíny
+              <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="10" cy="10" r="6.8" />
+                <path d="m15 15 6 6M7 10h6m-3-3v6" />
               </svg>
             </span>
-          </button>
-          <button
-            type="button"
+          </a>
+          <a
+            href="Images/svatba2.jpeg"
             class="gallery-item"
             data-category="svatebni"
-            data-caption="Sytě červené rty · Svatební líčení před a po"
-            aria-label="Zvětšit fotografii – Sytě červené rty, svatební líčení před a po"
+            data-caption="Sytě červené rty"
+            data-pair
+            style="--focus: 34%"
+            aria-label="Sytě červené rty: zobrazit líčení před a po"
           >
             <span class="work-image">
               <img
                 src="Images/svatba2.jpeg"
-                srcset="Images/responsive/svatba2-480.webp 480w, Images/responsive/svatba2-840.webp 840w"
+                srcset="Images/responsive/svatba2-480.webp 480w, Images/responsive/svatba2-640.webp 640w, Images/responsive/svatba2-840.webp 840w"
                 sizes="auto, (max-width: 569px) 88vw, (max-width: 979px) 43vw, 29vw"
                 fetchpriority="low"
                 decoding="async"
@@ -331,26 +358,20 @@
             </span>
             <span class="work-caption">
               Sytě červené rty
-              <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M3 12h17m-7-7 7 7-7 7" />
+              <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <circle cx="10" cy="10" r="6.8" />
+                <path d="m15 15 6 6M7 10h6m-3-3v6" />
               </svg>
             </span>
-          </button>
+          </a>
         </div>
-        <p class="gallery-count" aria-live="polite" data-gallery-count>10 ukázek</p>
-        <noscript><p>Pro zvětšování a filtrování fotografií je potřeba zapnout JavaScript.</p></noscript>
+        <noscript><p>Fotografie můžete otevřít v původní velikosti. Filtry a přepínání zobrazení vyžadují JavaScript.</p></noscript>
       </section>
       <section class="booking-band">
         <div class="wrap reveal">
-          <h2>
-            Na co se
-            <em>chystáte?</em>
-          </h2>
-          <p>Napište mi datum a místo. Ozvu se vám a doladíme spolu podrobnosti.</p>
-          <a class="button" href="kontakt.html">
-            Domluvit líčení
-            <svg class="arrow diagonal" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
-          </a>
+          <h2>Máte vybráno?</h2>
+          <p>Do zprávy mi stačí napsat název proměny a co se vám na ní líbí.</p>
+          <a class="button" href="kontakt.html">Domluvit líčení</a>
         </div>
       </section>
     </main>
@@ -368,7 +389,10 @@
           </button>
         </div>
         <div class="lightbox-stage">
-          <img class="lightbox-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="" />
+          <div class="lightbox-photo">
+            <img class="lightbox-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="" />
+            <span class="lightbox-pair-labels" aria-hidden="true"><span>Před</span><span>Po</span></span>
+          </div>
           <button
             type="button"
             class="icon-button lightbox-prev"
@@ -386,7 +410,13 @@
             →
           </button>
         </div>
+        <div class="lightbox-modes" role="group" aria-label="Zobrazení proměny" hidden>
+          <button type="button" data-view="before" aria-pressed="false">Před</button>
+          <button type="button" data-view="after" aria-pressed="false">Po</button>
+          <button type="button" data-view="both" aria-pressed="true">Vedle sebe</button>
+        </div>
         <p id="lightbox-caption" class="lightbox-caption" aria-live="polite"></p>
+        <a class="lightbox-link" href="kontakt.html">Domluvit líčení</a>
       </div>
     </dialog>
     <footer class="site-footer wrap">

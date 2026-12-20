@@ -10,9 +10,9 @@ Pro mistni zkouseni spustte z korenove slozky `python3 -m http.server 8765 --bin
 
 ## Soubory
 
-- `index.html`: domovska stranka, predstaveni, odkazy na sluzby, posuvne porovnani pred a po a vyber portfolia s lightboxem.
+- `index.html`: domovska stranka, sluzby, tri ukazky liceni (posuvne srovnani a dve karty s lightboxem) a samostatne predstaveni Jany.
 - `sluzby.html`: ukazkovy cenik a nejcastejsi otazky.
-- `galerie.html`: deset skutecnych ukazek liceni, filtry podle prilezitosti, lightbox, sipky, Escape a swipe.
+- `galerie.html`: deset skutecnych ukazek liceni, filtry podle prilezitosti, lightbox s rezimy Pred, Po a Vedle sebe, sipky, Escape a swipe.
 - `kontakt.html`: validace a odeslani poptavky pres EmailJS, e-mailova alternativa, informace o soukromi.
 - `email-template.html`: ceska ruzova HTML sablona pro EmailJS, take samostatny nahled v prohlizeci.
 - `styles.css`: sdilene styly a responzivni layout.
@@ -21,13 +21,13 @@ Pro mistni zkouseni spustte z korenove slozky `python3 -m http.server 8765 --bin
 
 ## Doplneni fotografii
 
-Adresar `Images/responsive/` obsahuje mensi WebP kopie pro ruzne displeje. Portret ma sirky 640, 960, 1280 a 1920 px, nahledy v galerii 480 a 840 px, posuvne porovnani 840 a 1280 px. Pri vymene fotky aktualizujte i soubory v `srcset`. U ukazek liceni ukazuje `src` na puvodni JPEG pro zvetseni, `srcset` na lehke nahledy. Pri pridani nove ukazky ponechte `loading="lazy"` a `fetchpriority="low"`.
+Adresar `Images/responsive/` obsahuje mensi WebP kopie pro ruzne displeje. Portret ma sirky 640, 960, 1280 a 1920 px, nahledy v galerii 480, 640 a 840 px, posuvne porovnani 840 a 1280 px. Pri vymene fotky aktualizujte i soubory v `srcset`. U ukazek liceni ukazuje `src` na puvodni JPEG pro zvetseni, `srcset` na lehke nahledy. Pri pridani nove ukazky ponechte `loading="lazy"` a `fetchpriority="low"`.
 
-Fotografie jsou ve slozce `Images/` (velke I zachovejte i na hostingu). `jana upsacale.jpeg` je zdroj portretu v banneru; `svatba1.jpeg` az `svatba4.jpeg` jsou svatebni ukazky, `Večerní.jpeg` a `vecerni-2.jpeg` vecerni, `Ples.jpeg` plesova, `denni .jpeg` denni a `fotoproměna.jpeg` s `fotopoměna 2.jpeg` jsou dalsi promeny. Homepage zobrazuje vyber sesti ruznych looku; galerie obsahuje vsech deset fotografii liceni a filtry podle kategorie.
+Fotografie jsou ve slozce `Images/` (velke I zachovejte i na hostingu). `jana upsacale.jpeg` je zdroj portretu v banneru; `svatba1.jpeg` az `svatba4.jpeg` jsou svatebni ukazky, `Večerní.jpeg` a `vecerni-2.jpeg` vecerni, `Ples.jpeg` plesova, `denni .jpeg` denni a `fotoproměna.jpeg` s `fotopoměna 2.jpeg` jsou dalsi promeny. Domovska stranka v sekci Ukazky liceni zobrazuje tri promeny: denni liceni v posuvnem srovnani, svatebni liceni a liceni na foceni ve dvou kartach. Galerie obsahuje vsech deset promen a pet kategorii plus Vse.
 
-Pri pridani dalsi fotografie doplnte prislusne `.gallery-item` v `galerie.html`, nastavte `data-category`, `src`, `alt`, skutecne rozmery a popisky. Samotne pridani souboru do slozky novou polozku nevytvori. Portfolio ma ctvercove nahledy s `object-fit: contain`, aby kolaze pred a po zustaly cele; srovnani v predstaveni prekryva dve poloviny souboru `denni .jpeg` a umoznuje posouvat delici caru i klavesnici. Pouzijte optimalizovane WebP nebo AVIF s JPEG zalohou podle potreby.
+Pri pridani dalsi fotografie doplnte prislusne `.gallery-item` v `galerie.html`, nastavte `data-category`, `src`, `alt`, skutecne rozmery a popisky. Samotne pridani souboru do slozky novou polozku nevytvori. Nahledy galerie pouzivaji orez s `object-fit: cover`; teziste lze nastavit pres `--focus`. V sekci Ukazky liceni posuvnik prekryva dve poloviny souboru `denni .jpeg` a umoznuje posouvat delici caru i klavesnici. U dvojic v galerii slouzi `data-pair` a `data-caption` k nastaveni rezimu a popisku. Pouzijte optimalizovane WebP nebo AVIF s JPEG zalohou podle potreby.
 
-V galerii muzete na tlacitko `.gallery-item` pridat `data-full="Images/fotografie-ve-vetsim-rozliseni.webp"`. Lightbox jinak pouzije stejnou fotografii jako nahled. Na skutecne fotky nepridavejte barevne tridy `tone-sage` a `tone-deep`, aby se nemenily barvy make-upu.
+V galerii odkaz `.gallery-item` vede i bez JavaScriptu na original podle `href`. Pro jiny zdroj uvnitr lightboxu muzete k odkazu pridat `data-full="Images/fotografie-ve-vetsim-rozliseni.webp"`. Lightbox jinak pouzije zdroj z `src`; do nacteni muze zobrazit dostupny nahled. Nabizi Pred, Po a Vedle sebe; na uzkem displeji se pri otevreni zobrazi rezim Po. Sipky a swipe listuji jen ve zvolene kategorii, Escape zavre okno a vrati fokus na puvodni kartu. Na skutecne fotky nepridavejte barevne tridy `tone-sage` a `tone-deep`, aby se nemenily barvy make-upu.
 
 ## Kontakt a odesilani
 
@@ -62,6 +62,10 @@ Bez JavaScriptu je formular zablokovany a stranka nabidne primy e-mailovy odkaz.
 Web neuklada obsah poptavky do localStorage ani cookies. Pri primem odeslani se udaje predaji EmailJS, pripojenemu poskytovateli e-mailu a prijemci. Na sablone je zapnuto `Do not save private data`: hodnoty parametru se neukladaji do historie EmailJS a nelze z ni zpravu znovu odeslat. Provozni metadata se ridi podminkami poskytovatele, dorucena zprava zustava ve schrance. Pred zverejnenim doplnte udaje spravce a finalni informace o zpracovani osobnich udaju a overte vhodnost sluzby pro zamyslene pouziti.
 
 ## Pred zverejnenim
+
+Lokalni nahled z predavky: `python -m http.server 18942 --bind 127.0.0.1` z korenove slozky. Na skutecnem telefonu v Safari zkontrolujte portret na uvodu, menu, posuvne srovnani, fotografii na vysku i na sirku a formular. Klavesnici overte otevirani a zavirani menu, sipky, Escape a navrat fokusu; podle dostupnosti overte i VoiceOver. Pri mistnim overovani simulujte formular, neposilejte skutecnou poptavku bez potvrzeni prijemce.
+
+K potvrzeni od Jany: mesto, dojezd a cena cesty; sluzby, trvani, ceny a podminky zkousky; verejny kontakt a cilova schranka; originaly fotografii bez ramecku a svoleni ke zverejneni; udaje pro zpracovani poptavek. Po potvrzeni sladte web, nastaveni EmailJS a e-mailovou alternativu.
 
 - Potvrdte cenik, popisy sluzeb a vsechny obchodni podminky s Janou. Uvedene ceny jsou oznacene jako ukazkove.
 - Overte souhlasy ke zverejneni fotografii a doplnte skutecne kontakty a lokalitu.
