@@ -90,7 +90,19 @@ if (galleryItems.length && lightbox) {
     activeIndex = (index + visibleItems.length) % visibleItems.length;
     const item = visibleItems[activeIndex];
     const thumbnail = item.querySelector("img");
-    image.src = item.dataset.full || thumbnail.src;
+    // Show the cached preview while the original is loading.
+    const original = item.dataset.full || thumbnail.src;
+    const preview = thumbnail.currentSrc;
+    if (preview && preview !== original && thumbnail.naturalWidth) {
+      image.src = preview;
+      const full = new Image();
+      full.onload = () => {
+        if (lightbox.open && visibleItems[activeIndex] === item) image.src = original;
+      };
+      full.src = original;
+    } else {
+      image.src = original;
+    }
     image.alt = thumbnail.alt;
     for (const control of lightbox.querySelectorAll(".lightbox-prev, .lightbox-next")) {
       control.hidden = visibleItems.length === 1;

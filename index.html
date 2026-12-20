@@ -52,8 +52,13 @@
         <div class="hero-portrait">
           <img
             class="hero-image"
-            src="Images/jana%20upsacale.jpeg"
-            srcset="Images/Jana.png 574w, Images/jana%20upsacale.jpeg 2286w"
+            src="Images/responsive/jana-960.webp"
+            srcset="
+              Images/responsive/jana-640.webp   640w,
+              Images/responsive/jana-960.webp   960w,
+              Images/responsive/jana-1280.webp 1280w,
+              Images/responsive/jana-1920.webp 1920w
+            "
             sizes="(max-width: 759px) 100vw, 57vw"
             alt="Vizážistka Jana Růžičková"
             fetchpriority="high"
@@ -148,13 +153,27 @@
           <div class="compare-view">
             <img
               src="Images/denni%20.jpeg"
+              srcset="Images/responsive/denni-840.webp 840w, Images/responsive/denni-1280.webp 1280w"
+              sizes="auto, (max-width: 480px) 176vw, 820px"
+              fetchpriority="low"
+              decoding="async"
               alt="Denní líčení před proměnou a po ní"
               width="1800"
               height="1800"
               loading="lazy"
             />
             <div class="compare-before" aria-hidden="true">
-              <img src="Images/denni%20.jpeg" alt="" width="1800" height="1800" loading="lazy" />
+              <img
+                src="Images/denni%20.jpeg"
+                srcset="Images/responsive/denni-840.webp 840w, Images/responsive/denni-1280.webp 1280w"
+                sizes="auto, (max-width: 480px) 176vw, 820px"
+                fetchpriority="low"
+                decoding="async"
+                alt=""
+                width="1800"
+                height="1800"
+                loading="lazy"
+              />
             </div>
             <span class="handle" aria-hidden="true"><span>‹ ›</span></span>
             <input
@@ -195,6 +214,10 @@
               <span class="work-image">
                 <img
                   src="Images/svatba1.jpeg"
+                  srcset="Images/responsive/svatba1-480.webp 480w, Images/responsive/svatba1-840.webp 840w"
+                  sizes="auto, (max-width: 569px) 88vw, (max-width: 979px) 43vw, 29vw"
+                  fetchpriority="low"
+                  decoding="async"
                   alt="Svatební líčení před a po"
                   width="1800"
                   height="1800"
@@ -218,6 +241,10 @@
               <span class="work-image">
                 <img
                   src="Images/denni%20.jpeg"
+                  srcset="Images/responsive/denni-480.webp 480w, Images/responsive/denni-840.webp 840w"
+                  sizes="auto, (max-width: 569px) 88vw, (max-width: 979px) 43vw, 29vw"
+                  fetchpriority="low"
+                  decoding="async"
                   alt="Denní líčení před a po"
                   width="1800"
                   height="1800"
@@ -241,6 +268,10 @@
               <span class="work-image">
                 <img
                   src="Images/fotopoměna%202.jpeg"
+                  srcset="Images/responsive/foto2-480.webp 480w, Images/responsive/foto2-840.webp 840w"
+                  sizes="auto, (max-width: 569px) 88vw, (max-width: 979px) 43vw, 29vw"
+                  fetchpriority="low"
+                  decoding="async"
                   alt="Líčení na focení před a po"
                   width="1800"
                   height="1800"
@@ -264,6 +295,10 @@
               <span class="work-image">
                 <img
                   src="Images/Večerní.jpeg"
+                  srcset="Images/responsive/vecerni1-480.webp 480w, Images/responsive/vecerni1-840.webp 840w"
+                  sizes="auto, (max-width: 569px) 88vw, (max-width: 979px) 43vw, 29vw"
+                  fetchpriority="low"
+                  decoding="async"
                   alt="Večerní líčení před a po"
                   width="1800"
                   height="1800"
@@ -287,6 +322,10 @@
               <span class="work-image">
                 <img
                   src="Images/fotoproměna.jpeg"
+                  srcset="Images/responsive/foto1-480.webp 480w, Images/responsive/foto1-840.webp 840w"
+                  sizes="auto, (max-width: 569px) 88vw, (max-width: 979px) 43vw, 29vw"
+                  fetchpriority="low"
+                  decoding="async"
                   alt="Líčení na focení před a po"
                   width="1800"
                   height="1800"
@@ -308,7 +347,17 @@
               aria-label="Zvětšit fotografii – Líčení na ples, plesové líčení před a po"
             >
               <span class="work-image">
-                <img src="Images/Ples.jpeg" alt="Plesové líčení před a po" width="1800" height="1800" loading="lazy" />
+                <img
+                  src="Images/Ples.jpeg"
+                  srcset="Images/responsive/ples-480.webp 480w, Images/responsive/ples-840.webp 840w"
+                  sizes="auto, (max-width: 569px) 88vw, (max-width: 979px) 43vw, 29vw"
+                  fetchpriority="low"
+                  decoding="async"
+                  alt="Plesové líčení před a po"
+                  width="1800"
+                  height="1800"
+                  loading="lazy"
+                />
               </span>
               <span class="work-caption">
                 Líčení na ples
@@ -348,7 +397,7 @@
           </button>
         </div>
         <div class="lightbox-stage">
-          <img class="lightbox-image" src="Images/svatba1.jpeg" alt="" />
+          <img class="lightbox-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="" />
           <button
             type="button"
             class="icon-button lightbox-prev"

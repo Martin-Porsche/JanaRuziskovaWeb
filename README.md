@@ -21,7 +21,9 @@ Pro mistni zkouseni spustte z korenove slozky `python3 -m http.server 8765 --bin
 
 ## Doplneni fotografii
 
-Fotografie jsou ve slozce `Images/` (velke I zachovejte i na hostingu). `Jana.png` a `jana upsacale.jpeg` jsou dve velikosti portretu v banneru; `svatba1.jpeg` az `svatba4.jpeg` jsou svatebni ukazky, `Večerní.jpeg` a `vecerni-2.jpeg` vecerni, `Ples.jpeg` plesova, `denni .jpeg` denni a `fotoproměna.jpeg` s `fotopoměna 2.jpeg` jsou dalsi promeny. Homepage zobrazuje vyber sesti ruznych looku; galerie obsahuje vsech deset fotografii liceni a filtry podle kategorie.
+Adresar `Images/responsive/` obsahuje mensi WebP kopie pro ruzne displeje. Portret ma sirky 640, 960, 1280 a 1920 px, nahledy v galerii 480 a 840 px, posuvne porovnani 840 a 1280 px. Pri vymene fotky aktualizujte i soubory v `srcset`. U ukazek liceni ukazuje `src` na puvodni JPEG pro zvetseni, `srcset` na lehke nahledy. Pri pridani nove ukazky ponechte `loading="lazy"` a `fetchpriority="low"`.
+
+Fotografie jsou ve slozce `Images/` (velke I zachovejte i na hostingu). `jana upsacale.jpeg` je zdroj portretu v banneru; `svatba1.jpeg` az `svatba4.jpeg` jsou svatebni ukazky, `Večerní.jpeg` a `vecerni-2.jpeg` vecerni, `Ples.jpeg` plesova, `denni .jpeg` denni a `fotoproměna.jpeg` s `fotopoměna 2.jpeg` jsou dalsi promeny. Homepage zobrazuje vyber sesti ruznych looku; galerie obsahuje vsech deset fotografii liceni a filtry podle kategorie.
 
 Pri pridani dalsi fotografie doplnte prislusne `.gallery-item` v `galerie.html`, nastavte `data-category`, `src`, `alt`, skutecne rozmery a popisky. Samotne pridani souboru do slozky novou polozku nevytvori. Portfolio ma ctvercove nahledy s `object-fit: contain`, aby kolaze pred a po zustaly cele; srovnani v predstaveni prekryva dve poloviny souboru `denni .jpeg` a umoznuje posouvat delici caru i klavesnici. Pouzijte optimalizovane WebP nebo AVIF s JPEG zalohou podle potreby.
 
