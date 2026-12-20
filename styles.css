@@ -171,9 +171,9 @@ p { color: var(--copy); text-wrap: pretty }
 .about-copy p:not(.eyebrow), .contact-copy p:not(.eyebrow) { margin-top: 1.35em; line-height: 1.8; max-width: 54ch }
 .about-copy .text-link { margin-top: 24px }
 .comparison { text-align: center; width: min(100%, 410px); margin-inline: auto }
-.comparison figcaption, .gallery-count { color: var(--copy); font-size: .83rem; margin-top: 14px; text-align: center }
+.gallery-count { color: var(--copy); font-size: .83rem; margin-top: 14px; text-align: center }
 .compare-view { --split: 50%; position: relative; overflow: hidden; background: var(--blush) }
-.compare-before, .handle, .compare-view input, html:not(.js) .comparison figcaption { display: none }
+.compare-before, .handle, .compare-view input { display: none }
 .js .compare-view { aspect-ratio: 4/5 }
 .js .compare-view img { width: 200%; max-width: none; height: 100%; object-fit: cover; object-position: 50% 29% }
 .js .compare-view > img { transform: translateX(-50%) }
