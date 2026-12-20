@@ -338,6 +338,28 @@ details p { padding: 0 24px 26px 0; max-width: 68ch }
 .site-footer nav a:hover { color: var(--wine); text-decoration: underline }
 .site-footer > small { color: var(--copy); font-size: .78rem }
 
+/* Social profiles */
+.social-links { display: flex; align-items: center; gap: 10px }
+.social-links a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 44px; min-width: 44px; color: var(--wine); font-size: .92rem; font-weight: 650;
+}
+.contact-copy .social-links { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--rule); gap: 24px; flex-wrap: wrap }
+.contact-copy .social-links a:hover { text-decoration: underline; text-underline-offset: 5px }
+.site-footer .social-links a { border: 1px solid var(--rule); border-radius: 50% }
+.site-footer .social-links a:hover { background: var(--blush); border-color: var(--wine) }
+@media (max-width: 959px) {
+  .site-footer { display: grid; grid-template-columns: auto auto; row-gap: 18px }
+  .site-footer .social-links { grid-area: 1 / 2; justify-self: end }
+  .site-footer > small { justify-self: end }
+}
+@media (max-width: 559px) {
+  .site-footer { grid-template-columns: 1fr; justify-items: center; padding-block: 34px; row-gap: 12px }
+  .site-footer .social-links, .site-footer > small { grid-area: auto; justify-self: center }
+  .site-footer nav { justify-content: center; gap: 0 18px }
+  .site-footer > small { margin-top: 8px }
+}
+
 /* Keep all the content visible without scripts or motion. */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }

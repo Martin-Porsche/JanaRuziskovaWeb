@@ -31,7 +31,7 @@ V galerii muzete na tlacitko `.gallery-item` pridat `data-full="Images/fotografi
 
 ## Kontakt a odesilani
 
-Kontakty, lokalita ani socialni profily nebyly dodany, proto web neobsahuje vymyslene udaje. Do `kontakt.html` po potvrzeni doplnte odkazy `mailto:`, `tel:` a skutecnymi URL Instagramu a Facebooku.
+Odkazy na Instagram a Facebook jsou v kontaktni sekci a v zapati vsech ctyr stranek. Pri zmene profilu aktualizujte vsechna umisteni. E-mail, telefon a lokalitu doplnte po potvrzeni s Janou.
 
 Formular pouziva primo REST API [EmailJS](https://www.emailjs.com/docs/rest-api/send/), bez dalsi knihovny nebo buildu. V `kontakt.html` je vyplnena sluzba `service_dk5npqe`, sablona `template_lke91nn` a verejny klic uctu. Prijemce je v EmailJS nastaveny napevno na `sekerabka@gmail.com`. Pri nedostupnosti sluzby lze poptavku stahnout nebo otevrit v e-mailove aplikaci a samostatne odeslat. Pokud nektery verejny identifikator chybi, data se do API neposilaji a nabidne se tato alternativa.
 
