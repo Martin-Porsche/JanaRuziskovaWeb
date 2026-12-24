@@ -11,7 +11,7 @@ Pro mistni zkouseni spustte z korenove slozky `python3 -m http.server 8765 --bin
 ## Soubory
 
 - `index.html`: domovska stranka, sluzby, tri ukazky liceni (posuvne srovnani a dve karty s lightboxem) a samostatne predstaveni Jany.
-- `sluzby.html`: ukazkovy cenik a nejcastejsi otazky.
+- `sluzby.html`: prehled sluzeb, poptavka ceny a nejcastejsi otazky. Ceny cekaji na potvrzeni od Jany.
 - `galerie.html`: deset skutecnych ukazek liceni, filtry podle prilezitosti, lightbox s rezimy Pred, Po a Vedle sebe, sipky, Escape a swipe.
 - `kontakt.html`: validace a odeslani poptavky pres EmailJS, e-mailova alternativa, informace o soukromi.
 - `email-template.html`: ceska ruzova HTML sablona pro EmailJS, take samostatny nahled v prohlizeci.
@@ -31,11 +31,11 @@ V galerii odkaz `.gallery-item` vede i bez JavaScriptu na original podle `href`.
 
 ## Kontakt a odesilani
 
-Odkazy na Instagram a Facebook jsou v kontaktni sekci a v zapati vsech ctyr stranek. Pri zmene profilu aktualizujte vsechna umisteni. E-mail, telefon a lokalitu doplnte po potvrzeni s Janou.
+Odkazy na Instagram a Facebook jsou v kontaktni sekci a v zapati vsech ctyr stranek. Pri zmene profilu aktualizujte vsechna umisteni. E-mail a telefon doplnte po potvrzeni s Janou. Pevnou lokalitu liceni neuvadejte; misto se domlouva individualne.
 
-Formular pouziva primo REST API [EmailJS](https://www.emailjs.com/docs/rest-api/send/), bez dalsi knihovny nebo buildu. V `kontakt.html` je vyplnena sluzba `service_dk5npqe`, sablona `template_lke91nn` a verejny klic uctu. Prijemce je v EmailJS nastaveny napevno na `sekerabka@gmail.com`. Pri nedostupnosti sluzby lze poptavku stahnout nebo otevrit v e-mailove aplikaci a samostatne odeslat. Pokud nektery verejny identifikator chybi, data se do API neposilaji a nabidne se tato alternativa.
+Formular pouziva primo REST API [EmailJS](https://www.emailjs.com/docs/rest-api/send/), bez dalsi knihovny nebo buildu. V `kontakt.html` je vyplnena sluzba `service_dk5npqe`, sablona `template_lke91nn` a verejny klic uctu. Docasny prijemce je v EmailJS dokumentovany jako `sekerabka@gmail.com`; konecnou schranku a doruceni je jeste treba potvrdit. Pri nedostupnosti sluzby lze poptavku stahnout nebo otevrit v e-mailove aplikaci a samostatne odeslat. Pokud nektery verejny identifikator chybi, data se do API neposilaji a nabidne se tato alternativa.
 
-Overeni 6. 11. 2026: skutecny test z mistniho webu vratil `200 OK`, historie EmailJS zaznamenala `OK` a prijemce potvrdil doruceni i spravny ruzovy cesky vzhled. Po publikovani zmen na GitHub Pages znovu overte odeslani z nasazene adresy.
+Historicke overeni 6. 11. 2026: skutecny test z mistniho webu vratil `200 OK`, historie EmailJS zaznamenala `OK` a prijemce potvrdil doruceni i spravny ruzovy cesky vzhled. Soucasne lokalni testy odesilani pouze simuluji. Skutecne doruceni z hostingu znovu overte po schvaleni konecneho prijemce.
 
 Pri odesilani zustane navstevnice na kontaktni strance. Ruzove potvrzeni se objevi pouze po odpovedi `200 OK` s telem `OK`, podle kontraktu API. Potvrzeni znamena prijeti sluzbou, nikoli zarucene doruceni do schranky nebo rezervaci terminu. Pri chybe, preruseni spojeni nebo cekani delsim nez 20 sekund se zachovaji vyplnene udaje a nabidne se e-mailova alternativa. Opakovani po nepotvrzenem odeslani muze vytvorit duplicitni poptavku. Behem odesilani jsou pole a tlacitko zablokovane proti opakovanemu kliknuti.
 
@@ -57,19 +57,22 @@ Formular ma honeypot a ochranu proti dvojimu kliknuti; nejde o serverovou ochran
 
 ### Nahradni odesilani a soukromi
 
-Bez JavaScriptu je formular zablokovany a stranka nabidne primy e-mailovy odkaz. Pri otevreni pres `file://` JavaScript pripravi text a e-mailovou alternativu, ale do EmailJS nic neposila. Pri zmene prijemce upravte pevne `To Email` v EmailJS, `data-recipient`, e-mail v `noscript` a text soukromi v `kontakt.html`.
+Bez funkcniho JavaScriptu je formular zablokovany a stranka nabidne primy e-mailovy odkaz. Pri otevreni pres `file://` JavaScript pripravi text a e-mailovou alternativu, ale do EmailJS nic neposila. Pri zmene prijemce upravte pevne `To Email` v EmailJS, `data-recipient`, e-mail v zalohovem odkazu a text soukromi v `kontakt.html`.
 
-Web neuklada obsah poptavky do localStorage ani cookies. Pri primem odeslani se udaje predaji EmailJS, pripojenemu poskytovateli e-mailu a prijemci. Na sablone je zapnuto `Do not save private data`: hodnoty parametru se neukladaji do historie EmailJS a nelze z ni zpravu znovu odeslat. Provozni metadata se ridi podminkami poskytovatele, dorucena zprava zustava ve schrance. Pred zverejnenim doplnte udaje spravce a finalni informace o zpracovani osobnich udaju a overte vhodnost sluzby pro zamyslene pouziti.
+Web neuklada obsah poptavky do localStorage ani cookies. Pri primem odeslani se udaje predaji EmailJS, pripojenemu poskytovateli e-mailu a prijemci. Pred definitivnim zverejnenim ověřte, zda je na sablone zapnuto odpovidajici nastaveni uchovavani udaju (napr. `Do not save private data`); aktualni stav nebyl v tomto auditu overen. Provozni metadata se ridi podminkami poskytovatele, dorucena zprava zustava ve schrance. Pred zverejnenim doplnte udaje spravce a finalni informace o zpracovani osobnich udaju a overte vhodnost sluzby pro zamyslene pouziti.
 
 ## Pred zverejnenim
 
 Lokalni nahled z predavky: `python -m http.server 18942 --bind 127.0.0.1` z korenove slozky. Na skutecnem telefonu v Safari zkontrolujte portret na uvodu, menu, posuvne srovnani, fotografii na vysku i na sirku a formular. Klavesnici overte otevirani a zavirani menu, sipky, Escape a navrat fokusu; podle dostupnosti overte i VoiceOver. Pri mistnim overovani simulujte formular, neposilejte skutecnou poptavku bez potvrzeni prijemce.
 
-K potvrzeni od Jany: mesto, dojezd a cena cesty; sluzby, trvani, ceny a podminky zkousky; verejny kontakt a cilova schranka; originaly fotografii bez ramecku a svoleni ke zverejneni; udaje pro zpracovani poptavek. Po potvrzeni sladte web, nastaveni EmailJS a e-mailovou alternativu.
+K potvrzeni od Jany: dojezd a cena cesty (misto po domluve); sluzby, trvani, ceny a podminky zkousky; verejny kontakt a cilova schranka; originaly fotografii bez ramecku a svoleni ke zverejneni; udaje pro zpracovani poptavek. Po potvrzeni sladte web, nastaveni EmailJS a e-mailovou alternativu.
 
-- Potvrdte cenik, popisy sluzeb a vsechny obchodni podminky s Janou. Uvedene ceny jsou oznacene jako ukazkove.
-- Overte souhlasy ke zverejneni fotografii a doplnte skutecne kontakty a lokalitu.
+- Potvrdte cenik, popisy sluzeb a vsechny obchodni podminky s Janou. Dokud nejsou ceny potvrzeny, web ciselnou cenu neslibuje.
+- Overte souhlasy ke zverejneni fotografii a doplnte skutecne kontakty.
 - Dokoncete nastaveni EmailJS, ochranu proti spamu a skutecny test dorucovani z hostingu. Dokoncete pravni informace.
 - Zkontrolujte web na mobilu, ovladani klavesnici a obsah s realnymi fotografiemi.
 
 Web respektuje `prefers-reduced-motion`. Menu ma ovladani klavesnici; lightbox pouziva nativni dialog a vraci fokus na otevreny nahled.
+## Regresni prohlizecove testy
+
+`node scripts/verify-portfolio.mjs` (vyzaduje dostupny Playwright a Chromium; lze nastavit `JANA_PLAYWRIGHT_MODULE` a `JANA_BROWSER_EXECUTABLE`). Skript si spusti izolovany HTTP server pod cestou ve stylu GitHub Pages a overi vsechny ctyri stranky na telefonu i pocitaci pri 100/200 % textu, filtr a lightbox, validaci formulare, simulovanou chybu a opakovani odeslani i zalohu pri nedostupnem JavaScriptu. Neodesila zadny realny e-mail ani skutecne udaje mimo test.

@@ -1,0 +1,35 @@
+/* A single inquiry, divided by task rather than a stack of anonymous fields. */
+.contact-form .inquiry-group {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.contact-form .inquiry-group + .inquiry-group {
+  margin-block-start: clamp(1.75rem, 3vw, 2.5rem);
+}
+.contact-form .inquiry-group legend {
+  float: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  font: 500 clamp(1.625rem, 1.3rem + 1vw, 2.15rem)/1.14 var(--serif);
+  color: var(--ink);
+  text-wrap: balance;
+}
+.contact-form .inquiry-group + .inquiry-group .form-grid {
+  border-block-start: 1px solid var(--rule);
+  padding-block-start: 1rem;
+}
+.contact-form .form-note {
+  margin-block-end: 1.3rem;
+}
+.contact-form .field-optional {
+  font-size: .9em;
+  font-weight: 480;
+  color: var(--copy);
+}
+.contact-form .field-hint { max-inline-size: 54ch; }
+.contact-form .form-check { line-height: 1.55; }
+.contact-form .form-fallback a { display: inline; }
+.privacy p + p { margin-block-start: .85em; }
+.privacy .privacy-back { margin-block-start: 1rem; }

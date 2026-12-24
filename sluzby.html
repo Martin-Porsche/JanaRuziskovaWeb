@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Svatební, večerní a fotografické líčení a individuální kurzy s Janou Růžičkovou. Přehled služeb a orientační ceník."
+      content="Svatební, večerní a fotografické líčení a individuální kurzy s Janou Růžičkovou. Vyberte si službu a zeptejte se na termín a cenu."
     />
     <meta name="theme-color" content="#fcf7f4" />
-    <title>Služby & ceník | Jana Růžičková</title>
+    <title>Líčení a kurzy | Jana Růžičková</title>
     <link rel="icon" href="Images/monogram.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="fonts/fonts.css" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="portfolio-refinement.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -38,57 +39,57 @@
         <nav id="main-nav" class="main-nav" aria-label="Hlavní navigace">
           <a href="index.html">Úvod</a>
           <a href="index.html#o-mne">O mně</a>
-          <a href="sluzby.html" aria-current="page">Služby a ceník</a>
+          <a href="sluzby.html" aria-current="page">Služby</a>
           <a href="galerie.html">Portfolio</a>
           <a href="kontakt.html" class="nav-cta">Kontakt</a>
         </nav>
       </div>
     </header>
-    <main id="obsah">
+    <main id="obsah" tabindex="-1">
       <div class="page-intro wrap">
         <h1>
-          Služby
-          <em>a ceník</em>
+          Líčení
+          <em>a kurzy</em>
         </h1>
       </div>
-      <section class="prices wrap" aria-label="Přehled služeb a cen">
-        <p class="price-note">Ceny jsou ukázkové. V odpovědi na poptávku vám upřesním cenu i to, co zahrnuje.</p>
-        <article id="svatebni" class="price-service reveal">
-          <svg class="service-icon" aria-hidden="true" viewBox="0 0 48 48">
-            <circle cx="17" cy="27" r="12" />
-            <circle cx="30" cy="27" r="12" />
-            <path d="m11 10 3-4h7l3 4-7 6zM11 10h13m-7 6-2-6 2-4 3 4-3 6" />
-          </svg>
-          <div>
-            <h2>Svatební líčení</h2>
+      <section class="prices wrap" aria-label="Nabídka líčení a kurzů">
+        <p class="price-note">Cenu a&nbsp;to, co zahrnuje, vám upřesním v&nbsp;odpovědi na poptávku.</p>
+        <article id="svatebni" class="price-service reveal" tabindex="-1" aria-labelledby="svatebni-title">
+          <div class="service-heading">
+            <svg class="service-icon" aria-hidden="true" viewBox="0 0 48 48">
+              <circle cx="17" cy="27" r="12" />
+              <circle cx="30" cy="27" r="12" />
+              <path d="m11 10 3-4h7l3 4-7 6zM11 10h13m-7 6-2-6 2-4 3 4-3 6" />
+            </svg>
+            <h2 id="svatebni-title">Svatební líčení</h2>
+          </div>
+          <div class="service-detail">
             <p>
-              Ve svatební den vám připravím pleť, nalíčím vás a make-up zafixuji. Chcete si předem vyzkoušet
-              odstíny nebo porovnat jemnější a výraznější líčení? Napište mi, že máte zájem i o zkoušku.
+              Ve svatební den vám připravím pleť, nalíčím vás a&nbsp;make-up zafixuji. Chcete si předem vyzkoušet
+              odstíny nebo porovnat jemnější a&nbsp;výraznější líčení? Napište mi, že máte zájem i o zkoušku.
             </p>
             <div class="service-meta">
               <span>Konzultace vzhledu</span>
               <span>Příprava pleti</span>
               <span>Finální fixace</span>
             </div>
-          </div>
-          <div class="price-action">
-            <div class="price">
-              od 2&nbsp;500&nbsp;Kč
-              <small>Ukázková cena<br />Zkouška po domluvě</small>
+            <div class="price-action">
+              <a class="text-link" href="kontakt.html?sluzba=svatebni">
+                Poptat svatební líčení
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
+              </a>
             </div>
-            <a class="text-link" href="kontakt.html?sluzba=svatebni">
-              Poptat svatební líčení
-              <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
-            </a>
           </div>
         </article>
-        <article id="vecerni" class="price-service reveal">
-          <svg class="service-icon" aria-hidden="true" viewBox="0 0 48 48">
-            <path d="M29 6A18 18 0 1 0 42 30 18 18 0 0 1 29 6Z" />
-            <path d="M34 6q0 10 8 10-8 0-8 10 0-10-8-10 8 0 8-10ZM17 22v8m-4-4h8M42 3v6m-3-3h6" />
-          </svg>
-          <div>
-            <h2>Večerní a plesové líčení</h2>
+        <article id="vecerni" class="price-service reveal" tabindex="-1" aria-labelledby="vecerni-title">
+          <div class="service-heading">
+            <svg class="service-icon" aria-hidden="true" viewBox="0 0 48 48">
+              <path d="M29 6A18 18 0 1 0 42 30 18 18 0 0 1 29 6Z" />
+              <path d="M34 6q0 10 8 10-8 0-8 10 0-10-8-10 8 0 8-10ZM17 22v8m-4-4h8M42 3v6m-3-3h6" />
+            </svg>
+            <h2 id="vecerni-title">Večerní a&nbsp;plesové líčení</h2>
+          </div>
+          <div class="service-detail">
             <p>
               Na ples, večírek i rodinnou oslavu. Podle šatů a vaší představy vybereme, jestli dáme vyniknout očím,
               rtům, nebo necháme líčení jemné.
@@ -98,26 +99,24 @@
               <span>Příprava pleti</span>
               <span>Fixace líčení</span>
             </div>
-          </div>
-          <div class="price-action">
-            <div class="price">
-              od 1&nbsp;200&nbsp;Kč
-              <small>Ukázková cena</small>
+            <div class="price-action">
+              <a class="text-link" href="kontakt.html?sluzba=vecerni">
+                Poptat večerní a&nbsp;plesové líčení
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
+              </a>
             </div>
-            <a class="text-link" href="kontakt.html?sluzba=vecerni">
-              Poptat večerní a plesové líčení
-              <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
-            </a>
           </div>
         </article>
-        <article id="foto" class="price-service reveal">
-          <svg class="service-icon" aria-hidden="true" viewBox="0 0 48 48">
-            <path d="M6 14h9l3-6h12l3 6h9q3 0 3 3v19q0 3-3 3H6q-3 0-3-3V17q0-3 3-3Zm2 0v-3h4v3M37 19h3" />
-            <circle cx="24" cy="26" r="9" />
-            <path d="M18 26a6 6 0 0 1 6-6" />
-          </svg>
-          <div>
-            <h2>Líčení na focení</h2>
+        <article id="foto" class="price-service reveal" tabindex="-1" aria-labelledby="foto-title">
+          <div class="service-heading">
+            <svg class="service-icon" aria-hidden="true" viewBox="0 0 48 48">
+              <path d="M6 14h9l3-6h12l3 6h9q3 0 3 3v19q0 3-3 3H6q-3 0-3-3V17q0-3 3-3Zm2 0v-3h4v3M37 19h3" />
+              <circle cx="24" cy="26" r="9" />
+              <path d="M18 26a6 6 0 0 1 6-6" />
+            </svg>
+            <h2 id="foto-title">Líčení na focení</h2>
+          </div>
+          <div class="service-detail">
             <p>
               Při líčení na portréty i kreativní focení přihlédnu ke světlu a stylu fotografií. Předem spolu probereme,
               co vás před objektivem čeká.
@@ -126,53 +125,46 @@
               <span>Portrétní focení</span>
               <span>Kreativní focení</span>
             </div>
-          </div>
-          <div class="price-action">
-            <div class="price">
-              od 1&nbsp;500&nbsp;Kč
-              <small>Ukázková cena</small>
+            <div class="price-action">
+              <a class="text-link" href="kontakt.html?sluzba=foto">
+                Poptat líčení na focení
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
+              </a>
             </div>
-            <a class="text-link" href="kontakt.html?sluzba=foto">
-              Poptat líčení na focení
-              <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
-            </a>
           </div>
         </article>
-        <article id="kurzy" class="price-service reveal">
-          <svg class="service-icon" aria-hidden="true" viewBox="0 0 48 48">
-            <g transform="rotate(32 24 24)">
-              <path
-                d="m14 21-4-10c0-7 20-7 20 0l-4 10-3 6-1 15a2 2 0 0 1-4 0l-1-15zm0 0h12m-9 6h6m-6-6-2-8m6 8 1-6M35 17c-5-5 2-13 3-14 1 6 5 9 1 14zm0 0 1 24a1 1 0 0 0 2 0l1-24m-4 5h4"
-              />
-            </g>
-          </svg>
-          <div>
-            <h2>Individuální kurz líčení</h2>
+        <article id="kurzy" class="price-service reveal" tabindex="-1" aria-labelledby="kurzy-title">
+          <div class="service-heading">
+            <svg class="service-icon" aria-hidden="true" viewBox="0 0 48 48">
+              <g transform="rotate(32 24 24)">
+                <path
+                  d="m14 21-4-10c0-7 20-7 20 0l-4 10-3 6-1 15a2 2 0 0 1-4 0l-1-15zm0 0h12m-9 6h6m-6-6-2-8m6 8 1-6M35 17c-5-5 2-13 3-14 1 6 5 9 1 14zm0 0 1 24a1 1 0 0 0 2 0l1-24m-4 5h4"
+                />
+              </g>
+            </svg>
+            <h2 id="kurzy-title">Kurz líčení</h2>
+          </div>
+          <div class="service-detail">
             <p>
-              Vezměte si svou kosmetickou taštičku. Společně projdeme, co používáte, a krok za krokem si vyzkoušíte
+              Na individuální kurz si vezměte svou kosmetickou taštičku. Společně projdeme, co používáte, a krok za krokem si vyzkoušíte
               líčení, které pak zvládnete i doma.
             </p>
             <div class="service-meta">
               <span>Praktický nácvik</span>
               <span>Tipy pro domácí líčení</span>
             </div>
-          </div>
-          <div class="price-action">
-            <div class="price">
-              od 2&nbsp;000&nbsp;Kč
-              <small>Ukázková cena</small>
+            <div class="price-action">
+              <a class="text-link" href="kontakt.html?sluzba=kurz">
+                Poptat kurz líčení
+                <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
+              </a>
             </div>
-            <a class="text-link" href="kontakt.html?sluzba=kurz">
-              Poptat kurz líčení
-              <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></svg>
-            </a>
           </div>
         </article>
       </section>
       <section class="questions section">
         <div class="wrap">
           <div class="faq">
-            <p class="eyebrow">NEŽ SE POTKÁME</p>
             <h2>
               Časté
               <em>otázky</em>
@@ -225,7 +217,7 @@
         </span>
       </a>
       <nav aria-label="Odkazy v zápatí">
-        <a href="sluzby.html">Služby a ceník</a>
+        <a href="sluzby.html">Služby</a>
         <a href="galerie.html">Portfolio</a>
         <a href="kontakt.html">Kontakt</a>
       </nav>

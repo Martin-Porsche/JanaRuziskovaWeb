@@ -64,9 +64,22 @@ if (menuButton && navigation) {
       }
     }
   });
+  // A control hidden by the breakpoint may already have lost focus by the time
+  // matchMedia runs. Retain the last nav control, not a stale page-wide target.
+  let lastNavControl = null;
+  document.addEventListener("focusin", ({ target }) => {
+    lastNavControl = target === menuButton || navigation.contains(target) ? target : null;
+  });
+  document.addEventListener("pointerdown", ({ target }) => {
+    if (!menuButton.contains(target) && !navigation.contains(target)) lastNavControl = null;
+  }, { capture: true });
   desktopNav.addEventListener("change", () => {
-    const focusWasInMenu = navigation.contains(document.activeElement);
+    const focused = document.activeElement === document.body ? lastNavControl : document.activeElement;
+    const focusWasInMenu = focused && navigation.contains(focused);
     closeMenu(!desktopNav.matches && focusWasInMenu);
+    if (desktopNav.matches && focused === menuButton) {
+      (navigation.querySelector("[aria-current]") || navigation.querySelector("a"))?.focus({ preventScroll: true });
+    }
   });
 }
 
@@ -234,14 +247,31 @@ if (galleryItems.length && lightbox) {
 const form = document.querySelector(".contact-form");
 
 if (form) {
-  form.noValidate = true;
   const submitButton = form.querySelector('[type="submit"]');
-  submitButton.disabled = false;
   const fields = [...form.querySelectorAll('input:not([type="hidden"]):not([name="_honey"]), select, textarea')];
   const dateInput = form.elements.namedItem("date");
-  const today = new Date();
-  dateInput.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  function updateEarliestDate() {
+    const today = new Date();
+    dateInput.min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  }
+  updateEarliestDate();
   const serviceInput = form.elements.namedItem("service");
+  // Native selects do not wrap long option labels at high text zoom. Change
+  // only their display labels; values and the full enquiry names stay intact.
+  const shortServices = {
+    svatebni: "Svatba", vecerni: "Večer / ples", foto: "Focení",
+    kurz: "Kurz líčení", jine: "Jiný dotaz"
+  };
+  function fitServiceLabels() {
+    const narrow = serviceInput.clientWidth < 14 * parseFloat(getComputedStyle(serviceInput).fontSize);
+    for (const option of serviceInput.options) {
+      if (narrow && shortServices[option.value]) option.label = shortServices[option.value];
+      else option.removeAttribute("label");
+    }
+  }
+  fitServiceLabels();
+  if ("ResizeObserver" in window) new ResizeObserver(fitServiceLabels).observe(serviceInput);
+  else window.addEventListener("resize", fitServiceLabels);
   const inquiryParams = new URLSearchParams(location.search);
   const requestedService = inquiryParams.get("sluzba");
   const asksAboutDayMakeup = requestedService === "jine" && inquiryParams.get("dotaz") === "denni";
@@ -272,17 +302,22 @@ if (form) {
   const emailButton = form.querySelector("[data-email]");
   const downloadButton = form.querySelector("[data-download]");
   const formFields = form.querySelector(".form-fields");
+  const privacyReturn = document.querySelector(".privacy-back");
   const newRequest = form.querySelector("[data-new-request]");
   const submitLabel = form.querySelector("[data-submit-label]");
   const idleLabel = submitLabel.textContent;
   let preparedMessage = "";
   let isSubmitting = false;
 
-  window.addEventListener("pageshow", updateHint);
+  window.addEventListener("pageshow", () => {
+    updateEarliestDate();
+    updateHint();
+  });
 
   newRequest.addEventListener("click", () => {
     status.hidden = true;
     formFields.hidden = false;
+    privacyReturn.setAttribute("href", "#consent");
     selectService();
     serviceInput.focus();
   });
@@ -295,6 +330,7 @@ if (form) {
     emailButton.hidden = !showAlternatives;
     newRequest.hidden = !success;
     formFields.hidden = success;
+    privacyReturn.setAttribute("href", success ? "#" + status.id : "#consent");
     status.hidden = false;
     if (focusResult) {
       status.focus({ preventScroll: true });
@@ -307,10 +343,18 @@ if (form) {
   function validateField(field) {
     let error = "";
     if (field.required && (field.type === "checkbox" ? !field.checked : !field.value.trim())) {
-      error = field.type === "checkbox" ? "Potvrďte prosím, že jste si přečetla informace o soukromí." : "Vyplňte prosím toto pole.";
+      const requiredErrors = {
+        service: "Vyberte službu, nebo zvolte „Jiný dotaz / zatím nevím“.",
+        name: "Doplňte prosím své jméno.",
+        email: "Doplňte e-mail, na který vám můžu odpovědět.",
+        message: "Napište krátkou zprávu nebo dotaz.",
+        consent: "Potvrďte prosím seznámení s informacemi o zpracování údajů."
+      };
+      error = requiredErrors[field.name] || "Vyplňte prosím toto pole.";
     } else if (field.type === "email" && field.validity.typeMismatch) {
       error = "Zadejte platný e-mail, například jmeno@domena.cz.";
-    } else if (field.type === "tel" && field.value.trim() && !/^\+?[\d\s()-]{6,30}$/.test(field.value.trim())) {
+    } else if (field.type === "tel" && field.value.trim() &&
+        (!/^\+?[\d\s()-]+$/.test(field.value.trim()) || field.value.replace(/\D/g, "").length < 6)) {
       error = "Zadejte telefonní číslo, případně s předvolbou +420.";
     } else if (field.type === "date" && (field.validity.badInput || field.validity.rangeUnderflow)) {
       error = "Vyberte dnešní nebo budoucí datum.";
@@ -335,6 +379,7 @@ if (form) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (isSubmitting) return;
+    updateEarliestDate();
     let firstInvalid = null;
     fields.forEach((field) => {
       if (!validateField(field) && !firstInvalid) firstInvalid = field;
@@ -350,7 +395,7 @@ if (form) {
       : serviceInput.selectedOptions[0].textContent;
     const selectedDate = dateInput.value ? new Date(`${dateInput.value}T12:00:00`).toLocaleDateString("cs-CZ") : "Po domluvě";
     preparedMessage = [
-      "Dobrý den, Jano,", "", "ráda bych poptala líčení:", "",
+      "Dobrý den, Jano,", "", "posílám poptávku líčení:", "",
       `Jméno: ${values.get("name").trim()}`,
       `E-mail: ${values.get("email").trim()}`,
       `Telefon: ${values.get("phone").trim() || "Neuveden"}`,
@@ -446,4 +491,10 @@ if (form) {
     if (!preparedMessage || emailButton.hidden) return;
     location.href = `mailto:${encodeURIComponent(form.dataset.recipient.trim())}?subject=${encodeURIComponent("Poptávka líčení")}&body=${encodeURIComponent(preparedMessage)}`;
   });
+
+  // Keep the native e-mail fallback available if the script fails to load or
+  // initialization stops before the submit handler is ready.
+  form.noValidate = true;
+  submitButton.disabled = false;
+  form.querySelector("[data-form-fallback]").hidden = true;
 }

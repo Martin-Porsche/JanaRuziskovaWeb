@@ -1,0 +1,91 @@
+/* Image, caption and action share an edge; the shared stylesheet supplies the site type scale. */
+.featured-legend,
+.gallery-legend {
+  display: grid;
+  align-content: start;
+  gap: .22rem;
+  min-width: 0;
+}
+.featured-legend { margin-top: .75rem }
+.work-kind {
+  color: var(--copy);
+  font: 540 var(--small)/1.45 var(--sans);
+  letter-spacing: 0;
+}
+.plate-title {
+  color: var(--ink);
+  font: 500 clamp(1.48rem, 1.24rem + .65vw, 2rem)/1.15 var(--serif);
+  letter-spacing: -.012em;
+  text-wrap: pretty;
+}
+.work-caption .zoom-icon,
+.featured-grid .gallery-item .zoom-icon { align-self: end; margin-bottom: .12rem }
+.portfolio-lead { max-width: 47ch; margin-top: .8rem }
+.portfolio .filters { justify-content: start }
+.gallery-status {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .3rem 1rem;
+  margin: 0 0 1.1rem;
+}
+.gallery-status .gallery-count,
+.gallery-status .filter-link { margin: 0; text-align: start }
+.gallery-status .gallery-count { font-variant-numeric: tabular-nums }
+.prices .price-service { align-items: start; gap: 1rem }
+.service-heading {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(.55rem, 1.4vw, 1.35rem);
+  min-width: 0;
+}
+.service-heading .service-icon {
+  align-self: flex-start;
+  flex: none;
+  width: clamp(1.7rem, 3vw, 2.75rem);
+  margin-top: .2em;
+}
+.prices .price-service p { margin-top: 0 }
+.prices .price-action { text-align: start; padding: 0 }
+.prices .price-action .text-link { margin-top: .8rem }
+@media (min-width: 50em) {
+  .prices .price-service {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 6rem);
+    padding-inline: 0;
+  }
+}
+@media (max-width: 37.5em) {
+  .portfolio-intro { padding-block: 1.65rem 1.15rem }
+  .portfolio-lead { margin-top: .45rem }
+  .portfolio .filters { margin-bottom: .45rem }
+  .gallery-status { margin-bottom: .7rem }
+}
+/* One caption system, including the interactive comparison figure. */
+.featured-legend { text-align: start }
+.featured .wrap { container: featured-work / inline-size }
+@container featured-work (max-width: 18em) {
+  .featured-grid { grid-template-columns: minmax(0, 1fr) }
+}
+@media (min-width: 35.625em) {
+  .portfolio .gallery-grid:has([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .portfolio .gallery-grid:has([hidden]) .gallery-item { width: auto }
+}
+@media (min-width: 61.25em) {
+  .portfolio .gallery-grid:has([hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+}
+/* Columns follow enlarged type instead of bisecting Czech words in fixed thirds. */
+@media (max-width: 31em) {
+  .portfolio .filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, max(4.2rem, calc((100% - 16px) / 3))), 1fr)) }
+}
+.prices { container: service-list / inline-size }
+@container service-list (max-width: 16em) {
+  .service-heading { display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem }
+  .service-heading .service-icon { margin-top: 0 }
+}
+.portfolio { container: photo-list / inline-size }
+@container photo-list (max-width: 12em) {
+  .filters .filter[aria-pressed=true]::before { display: none }
+  .filters .filter[aria-pressed=true] { text-decoration: underline; text-underline-offset: .15em }
+}

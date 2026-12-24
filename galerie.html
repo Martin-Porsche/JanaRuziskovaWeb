@@ -12,6 +12,7 @@
     <link rel="icon" href="Images/monogram.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="fonts/fonts.css" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="portfolio-refinement.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -38,19 +39,16 @@
         <nav id="main-nav" class="main-nav" aria-label="Hlavní navigace">
           <a href="index.html">Úvod</a>
           <a href="index.html#o-mne">O mně</a>
-          <a href="sluzby.html">Služby a ceník</a>
+          <a href="sluzby.html">Služby</a>
           <a href="galerie.html" aria-current="page">Portfolio</a>
           <a href="kontakt.html" class="nav-cta">Kontakt</a>
         </nav>
       </div>
     </header>
-    <main id="obsah">
-      <div class="page-intro wrap">
-        <p class="eyebrow">Portfolio</p>
-        <h1>
-          Před
-          <em>a po</em>
-        </h1>
+    <main id="obsah" tabindex="-1">
+      <div class="page-intro wrap portfolio-intro">
+        <h1>Líčení <em>před a&nbsp;po</em></h1>
+        <p class="portfolio-lead">Otevřete fotku a&nbsp;porovnejte oba snímky.</p>
       </div>
       <section class="portfolio wrap" aria-label="Galerie líčení">
         <div class="filters" role="group" aria-label="Filtrovat portfolio">
@@ -61,8 +59,10 @@
           <button class="filter" data-filter="denni" type="button" aria-pressed="false">Denní</button>
           <button class="filter" data-filter="foto" type="button" aria-pressed="false">Focení</button>
         </div>
-        <p class="gallery-count" aria-live="polite" aria-atomic="true" data-gallery-count>10 ukázek</p>
-        <a class="filter-link text-link" href="kontakt.html" hidden></a>
+        <div class="gallery-status">
+          <p class="gallery-count" aria-live="polite" aria-atomic="true" data-gallery-count>10 ukázek</p>
+          <a class="filter-link text-link" href="kontakt.html" hidden></a>
+        </div>
         <div class="gallery-grid">
           <a
             href="Images/svatba1.jpeg"
@@ -71,7 +71,7 @@
             data-caption="Měděné stíny"
             data-pair
             style="--focus: 32%"
-            aria-label="Měděné stíny: zobrazit líčení před a po"
+            aria-label="Svatba: Měděné stíny, zobrazit před a po"
           >
             <span class="work-image">
               <img
@@ -87,7 +87,7 @@
               />
             </span>
             <span class="work-caption">
-              Měděné stíny
+              <span class="gallery-legend"><span class="work-kind">Svatba</span><span class="plate-title">Měděné stíny</span></span>
               <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24">
                 <circle cx="10" cy="10" r="6.8" />
                 <path d="m15 15 6 6M7 10h6m-3-3v6" />
@@ -101,7 +101,7 @@
             data-caption="Kouřový pohled"
             data-pair
             style="--focus: 29%"
-            aria-label="Kouřový pohled: zobrazit líčení před a po"
+            aria-label="Večerní líčení: Kouřový pohled, zobrazit před a po"
           >
             <span class="work-image">
               <img
@@ -117,7 +117,7 @@
               />
             </span>
             <span class="work-caption">
-              Kouřový pohled
+              <span class="gallery-legend"><span class="work-kind">Večerní líčení</span><span class="plate-title">Kouřový pohled</span></span>
               <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24">
                 <circle cx="10" cy="10" r="6.8" />
                 <path d="m15 15 6 6M7 10h6m-3-3v6" />
@@ -131,7 +131,7 @@
             data-caption="Lehké denní líčení"
             data-pair
             style="--focus: 30%"
-            aria-label="Lehké denní líčení: zobrazit líčení před a po"
+            aria-label="Denní líčení: Lehké denní líčení, zobrazit před a po"
           >
             <span class="work-image">
               <img
@@ -147,7 +147,7 @@
               />
             </span>
             <span class="work-caption">
-              Lehké denní líčení
+              <span class="gallery-legend"><span class="work-kind">Denní líčení</span><span class="plate-title">Lehké denní líčení</span></span>
               <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24">
                 <circle cx="10" cy="10" r="6.8" />
                 <path d="m15 15 6 6M7 10h6m-3-3v6" />
@@ -161,7 +161,7 @@
             data-caption="Jemné kouřové líčení"
             data-pair
             style="--focus: 30%"
-            aria-label="Jemné kouřové líčení: zobrazit líčení před a po"
+            aria-label="Svatba: Jemné kouřové líčení, zobrazit před a po"
           >
             <span class="work-image">
               <img
@@ -177,7 +177,7 @@
               />
             </span>
             <span class="work-caption">
-              Jemné kouřové líčení
+              <span class="gallery-legend"><span class="work-kind">Svatba</span><span class="plate-title">Jemné kouřové líčení</span></span>
               <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24">
                 <circle cx="10" cy="10" r="6.8" />
                 <path d="m15 15 6 6M7 10h6m-3-3v6" />
@@ -191,7 +191,7 @@
             data-caption="Výrazné oční linky"
             data-pair
             style="--focus: 37%; --short-focus: 46%"
-            aria-label="Výrazné oční linky: zobrazit líčení před a po"
+            aria-label="Focení: Výrazné oční linky, zobrazit před a po"
           >
             <span class="work-image">
               <img
@@ -207,7 +207,7 @@
               />
             </span>
             <span class="work-caption">
-              Výrazné oční linky
+              <span class="gallery-legend"><span class="work-kind">Focení</span><span class="plate-title">Výrazné oční linky</span></span>
               <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24">
                 <circle cx="10" cy="10" r="6.8" />
                 <path d="m15 15 6 6M7 10h6m-3-3v6" />
@@ -221,7 +221,7 @@
             data-caption="Teplé tóny"
             data-pair
             style="--focus: 29%"
-            aria-label="Teplé tóny: zobrazit líčení před a po"
+            aria-label="Večerní líčení: Teplé tóny, zobrazit před a po"
           >
             <span class="work-image">
               <img
@@ -237,7 +237,7 @@
               />
             </span>
             <span class="work-caption">
-              Teplé tóny
+              <span class="gallery-legend"><span class="work-kind">Večerní líčení</span><span class="plate-title">Teplé tóny</span></span>
               <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24">
                 <circle cx="10" cy="10" r="6.8" />
                 <path d="m15 15 6 6M7 10h6m-3-3v6" />
@@ -251,7 +251,7 @@
             data-caption="Přirozený odstín rtů"
             data-pair
             style="--focus: 38%"
-            aria-label="Přirozený odstín rtů: zobrazit líčení před a po"
+            aria-label="Svatba: Přirozený odstín rtů, zobrazit před a po"
           >
             <span class="work-image">
               <img
@@ -267,7 +267,7 @@
               />
             </span>
             <span class="work-caption">
-              Přirozený odstín rtů
+              <span class="gallery-legend"><span class="work-kind">Svatba</span><span class="plate-title">Přirozený odstín rtů</span></span>
               <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24">
                 <circle cx="10" cy="10" r="6.8" />
                 <path d="m15 15 6 6M7 10h6m-3-3v6" />
@@ -281,7 +281,7 @@
             data-caption="Plesové líčení"
             data-pair
             style="--focus: 33%"
-            aria-label="Plesové líčení: zobrazit líčení před a po"
+            aria-label="Ples: Plesové líčení, zobrazit před a po"
           >
             <span class="work-image">
               <img
@@ -297,7 +297,7 @@
               />
             </span>
             <span class="work-caption">
-              Plesové líčení
+              <span class="gallery-legend"><span class="work-kind">Ples</span><span class="plate-title">Plesové líčení</span></span>
               <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24">
                 <circle cx="10" cy="10" r="6.8" />
                 <path d="m15 15 6 6M7 10h6m-3-3v6" />
@@ -311,7 +311,7 @@
             data-caption="Jemné růžové stíny"
             data-pair
             style="--focus: 33%"
-            aria-label="Jemné růžové stíny: zobrazit líčení před a po"
+            aria-label="Focení: Jemné růžové stíny, zobrazit před a po"
           >
             <span class="work-image">
               <img
@@ -327,7 +327,7 @@
               />
             </span>
             <span class="work-caption">
-              Jemné růžové stíny
+              <span class="gallery-legend"><span class="work-kind">Focení</span><span class="plate-title">Jemné růžové stíny</span></span>
               <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24">
                 <circle cx="10" cy="10" r="6.8" />
                 <path d="m15 15 6 6M7 10h6m-3-3v6" />
@@ -341,7 +341,7 @@
             data-caption="Sytě červené rty"
             data-pair
             style="--focus: 34%"
-            aria-label="Sytě červené rty: zobrazit líčení před a po"
+            aria-label="Svatba: Sytě červené rty, zobrazit před a po"
           >
             <span class="work-image">
               <img
@@ -357,7 +357,7 @@
               />
             </span>
             <span class="work-caption">
-              Sytě červené rty
+              <span class="gallery-legend"><span class="work-kind">Svatba</span><span class="plate-title">Sytě červené rty</span></span>
               <svg class="zoom-icon" aria-hidden="true" viewBox="0 0 24 24">
                 <circle cx="10" cy="10" r="6.8" />
                 <path d="m15 15 6 6M7 10h6m-3-3v6" />
@@ -428,7 +428,7 @@
         </span>
       </a>
       <nav aria-label="Odkazy v zápatí">
-        <a href="sluzby.html">Služby a ceník</a>
+        <a href="sluzby.html">Služby</a>
         <a href="galerie.html">Portfolio</a>
         <a href="kontakt.html">Kontakt</a>
       </nav>
