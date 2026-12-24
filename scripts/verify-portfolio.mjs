@@ -34,7 +34,7 @@ try {
       const errors = [], unavailable = [];
       page.on('pageerror', error => errors.push(error.message));
       page.on('response', r => { if (new URL(r.url()).origin === origin && r.status() >= 400) unavailable.push(r.url()) });
-      for (const file of ['index.html','sluzby.html','galerie.html','kontakt.html']) {
+      for (const file of ['index.html','sluzby.html','galerie.html','kontakt.html','obchodni-podminky.html']) {
         await page.goto(origin+base+file);
         if (scale === 200) {
           const cdp = await context.newCDPSession(page);

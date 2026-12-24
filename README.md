@@ -76,3 +76,7 @@ Web respektuje `prefers-reduced-motion`. Menu ma ovladani klavesnici; lightbox p
 ## Regresni prohlizecove testy
 
 `node scripts/verify-portfolio.mjs` (vyzaduje dostupny Playwright a Chromium; lze nastavit `JANA_PLAYWRIGHT_MODULE` a `JANA_BROWSER_EXECUTABLE`). Skript si spusti izolovany HTTP server pod cestou ve stylu GitHub Pages a overi vsechny ctyri stranky na telefonu i pocitaci pri 100/200 % textu, filtr a lightbox, validaci formulare, simulovanou chybu a opakovani odeslani i zalohu pri nedostupnem JavaScriptu. Neodesila zadny realny e-mail ani skutecne udaje mimo test.
+
+### Obchodní podmínky – pracovní návrh (24. 12. 2026)
+
+Lokální stránka `obchodni-podminky.html` obsahuje potvrzené obchodní údaje, dopravu 15 Kč/km tam i zpět a bankovní převod. Odkazy v zápatí jsou jen pro místní náhled. **Nezveřejňovat tento návrh jako účinné podmínky:** chybí úplné sídlo, ceník, detaily zálohy a storna, reklamační postup, úplné poučení/formulář odstoupení a schválení Janou. Datum účinnosti zatím není určeno. Zásady ochrany osobních údajů musí samostatně popisovat skutečné zpracování a zákonné doby uchování; neuvádět plošné uchovávání navždy. Nový kontaktní e-mail je uveden v návrhu, ale skutečný příjemce formuláře EmailJS nebyl změněn ani ověřen. Před publikací ověřit doručení a soulad kontaktních informací, podmínky předávat v potvrzení rezervace. Změny neposílat na GitHub bez schválení.
