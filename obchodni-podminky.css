@@ -9,6 +9,7 @@
 .legal-page h1 {
   font-size: clamp(2.35rem, 1.65rem + 3vw, 4.5rem);
   line-height: 1.12;
+  margin-bottom: 1rem;
 }
 .legal-copy section {
   border-top: 1px solid var(--rule);
